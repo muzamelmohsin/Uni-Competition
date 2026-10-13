@@ -1,0 +1,311 @@
+/* 
+  Sultanate of Oman Inter-University Championship
+  Modern Tournament Design System (Obsidian Dark & Clean Studio Light)
+  High-Contrast, Bespoke Typography & Smooth Micro-Interactions
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+:root {
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  
+  /* Cohesive Dark Blue & Light Blue Palette (Comfortable, Friendly, Modern) */
+  --bg-page: #071326;                 /* Deep oceanic dark blue background */
+  --bg-surface: #0c2140;              /* Rich dark sapphire blue card surface */
+  --bg-card: rgba(12, 33, 64, 0.85);  /* Frosted dark blue card glass */
+  --bg-card-solid: #0c2140;
+  --bg-input: #091930;                /* Deep navy recessed input */
+  --border-subtle: rgba(56, 189, 248, 0.18); /* Light blue accent border */
+  --border-focus: #38bdf8;            /* Vibrant light blue glow on focus */
+  --text-primary: #f0f9ff;            /* Crisp soft ice-white */
+  --text-secondary: #bae6fd;          /* Comfortable light sky blue */
+  --text-muted: #7dd3fc;              /* Friendly light blue metadata */
+  --nav-bg: rgba(7, 19, 38, 0.92);   /* Dark blue glass navbar */
+  --nav-border: rgba(56, 189, 248, 0.16);
+  --table-head-bg: rgba(56, 189, 248, 0.08);
+  --table-row-hover: rgba(56, 189, 248, 0.07);
+  --ticker-item-bg: rgba(12, 33, 64, 0.90);
+  --ticker-item-border: rgba(56, 189, 248, 0.22);
+  
+  /* Accents & Light Blue Highlights */
+  --accent-blue-light: #38bdf8;
+  --accent-blue-glow: rgba(56, 189, 248, 0.30);
+  --accent-gold: #f59e0b;
+  --accent-gold-glow: rgba(245, 158, 11, 0.25);
+  --accent-silver: #cbd5e1;
+  --accent-silver-glow: rgba(203, 213, 225, 0.16);
+  --accent-bronze: #ea580c;
+  --accent-bronze-glow: rgba(234, 88, 12, 0.2);
+  --accent-emerald: #10b981;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-page) !important;
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Theme Semantic Color Helpers */
+.theme-text-main {
+  color: var(--text-primary) !important;
+}
+.theme-text-sub {
+  color: var(--text-secondary) !important;
+}
+.theme-text-muted {
+  color: var(--text-muted) !important;
+}
+.theme-border {
+  border-color: var(--border-subtle) !important;
+}
+.theme-card {
+  background-color: var(--bg-card) !important;
+  border-color: var(--border-subtle) !important;
+}
+
+/* Tabular figures for numbers */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+  font-family: var(--font-mono);
+}
+
+/* Glassmorphic Surfaces */
+.glass-panel {
+  background: var(--bg-card);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border-subtle);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Top Navbar Glass */
+.glass-nav {
+  background: var(--nav-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--nav-border);
+}
+
+/* Modern Podium Cards */
+.podium-card {
+  position: relative;
+  border-radius: 1.25rem;
+  overflow: hidden;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease;
+}
+
+.podium-card:hover {
+  transform: translateY(-4px);
+}
+
+/* Gold - National Champion */
+.podium-gold {
+  background: radial-gradient(circle at 50% -20%, rgba(245, 158, 11, 0.18) 0%, var(--bg-surface) 75%);
+  border: 1.5px solid rgba(245, 158, 11, 0.45);
+  box-shadow: 0 0 50px -10px var(--accent-gold-glow), 0 20px 25px -5px rgba(0, 0, 0, 0.25);
+}
+
+.podium-gold:hover {
+  border-color: rgba(245, 158, 11, 0.75);
+  box-shadow: 0 0 60px -8px rgba(245, 158, 11, 0.35), 0 25px 30px -5px rgba(0, 0, 0, 0.35);
+}
+
+/* Silver - Second Place */
+.podium-silver {
+  background: radial-gradient(circle at 50% -20%, rgba(148, 163, 184, 0.14) 0%, var(--bg-surface) 75%);
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  box-shadow: 0 0 35px -10px var(--accent-silver-glow), 0 10px 20px -5px rgba(0, 0, 0, 0.2);
+}
+
+.podium-silver:hover {
+  border-color: rgba(148, 163, 184, 0.55);
+}
+
+/* Bronze - Third Place */
+.podium-bronze {
+  background: radial-gradient(circle at 50% -20%, rgba(234, 88, 12, 0.14) 0%, var(--bg-surface) 75%);
+  border: 1px solid rgba(234, 88, 12, 0.35);
+  box-shadow: 0 0 35px -10px var(--accent-bronze-glow), 0 10px 20px -5px rgba(0, 0, 0, 0.2);
+}
+
+.podium-bronze:hover {
+  border-color: rgba(234, 88, 12, 0.6);
+}
+
+/* --- CONTINUOUS LIVE TICKER SCROLLING BAR --- */
+@keyframes tickerLoop {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.ticker-wrapper {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  padding: 0.625rem 0.75rem;
+}
+
+.ticker-track {
+  display: flex;
+  width: max-content;
+  gap: 0.875rem;
+  animation: tickerLoop 26s linear infinite;
+}
+
+.ticker-track:hover {
+  animation-play-state: paused;
+}
+
+.ticker-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 0.875rem;
+  border-radius: 0.75rem;
+  background: var(--ticker-item-bg);
+  border: 1px solid var(--ticker-item-border);
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  flex-shrink: 0;
+  user-select: none;
+}
+
+.ticker-item:hover {
+  transform: translateY(-2px);
+  border-color: #38bdf8;
+  box-shadow: 0 4px 14px rgba(56, 189, 248, 0.25);
+}
+
+/* Modern Filter Chip */
+.filter-chip {
+  transition: all 0.18s ease;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+}
+
+.filter-chip:hover {
+  border-color: #38bdf8;
+  color: #ffffff;
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.2);
+}
+
+.filter-chip.active {
+  background: #0284c7;
+  border-color: #38bdf8;
+  color: #ffffff;
+  box-shadow: 0 0 18px rgba(56, 189, 248, 0.35);
+}
+
+/* Table Rows & Headers */
+.modern-table-row {
+  transition: background-color 0.15s ease;
+}
+
+.modern-table-row:hover {
+  background-color: var(--table-row-hover);
+}
+
+th.sortable {
+  cursor: pointer;
+  user-select: none;
+  transition: color 0.15s ease;
+}
+
+th.sortable:hover {
+  color: #38bdf8;
+}
+
+/* Friendly Dark Input and Button Styling */
+input, select {
+  background-color: var(--bg-input) !important;
+  color: #ffffff !important;
+  border-color: rgba(56, 189, 248, 0.2) !important;
+}
+
+input:focus, select:focus {
+  border-color: #38bdf8 !important;
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.25) !important;
+}
+
+input::placeholder {
+  color: #64748b !important;
+}
+
+/* Modal translucent backdrop */
+#breakdown-modal {
+  background-color: rgba(7, 19, 38, 0.85) !important;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+/* Toast notifications */
+#toast-container > div {
+  background-color: #0c2140 !important;
+  color: #f0f9ff !important;
+  border-color: rgba(56, 189, 248, 0.35) !important;
+  box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.7) !important;
+}
+
+/* Modal Animation */
+.modal-enter {
+  animation: modalSlideFade 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes modalSlideFade {
+  from {
+    opacity: 0;
+    transform: scale(0.97) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* Minimal Modern Scrollbars */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+
+/* Print Overrides */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  header, #admin-container, #toggle-admin-btn, .ticker-wrapper, .no-print {
+    display: none !important;
+  }
+  .glass-panel, .podium-card {
+    background: transparent !important;
+    border: 1px solid #ddd !important;
+    box-shadow: none !important;
+  }
+}

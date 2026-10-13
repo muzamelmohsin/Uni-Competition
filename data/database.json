@@ -1,0 +1,333 @@
+{
+  "universities": [
+    {
+      "id": "squ",
+      "name": "Sultan Qaboos University",
+      "shortName": "SQU",
+      "arabicName": "جامعة السلطان قابوس",
+      "city": "Muscat",
+      "logoUrl": "https://upload.wikimedia.org/wikipedia/en/thumb/5/52/Sultan_Qaboos_University_logo.svg/300px-Sultan_Qaboos_University_logo.svg.png",
+      "totalPoints": 725.6,
+      "rank": 1
+    },
+    {
+      "id": "utas",
+      "name": "University of Technology and Applied Sciences",
+      "shortName": "UTAS",
+      "arabicName": "جامعة التقنية والعلوم التطبيقية",
+      "city": "Al Khoudh / Multi-Campus",
+      "logoUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/UTAS_logo.png/300px-UTAS_logo.png",
+      "totalPoints": 699.5,
+      "rank": 2
+    },
+    {
+      "id": "unizwa",
+      "name": "University of Nizwa",
+      "shortName": "UoN",
+      "arabicName": "جامعة نزوى",
+      "city": "Nizwa",
+      "logoUrl": "https://upload.wikimedia.org/wikipedia/en/thumb/9/91/University_of_Nizwa_logo.svg/300px-University_of_Nizwa_logo.svg.png",
+      "totalPoints": 671.4,
+      "rank": 3
+    },
+    {
+      "id": "gutech",
+      "name": "German University of Technology in Oman",
+      "shortName": "GUtech",
+      "arabicName": "الجامعة الألمانية للتكنولوجيا",
+      "city": "Halban",
+      "logoUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/GUtech_Logo.svg/300px-GUtech_Logo.svg.png",
+      "totalPoints": 660.2,
+      "rank": 4
+    },
+    {
+      "id": "dhofar",
+      "name": "Dhofar University",
+      "shortName": "DU",
+      "arabicName": "جامعة ظفار",
+      "city": "Salalah",
+      "logoUrl": "https://upload.wikimedia.org/wikipedia/en/thumb/7/7b/Dhofar_University_logo.png/300px-Dhofar_University_logo.png",
+      "totalPoints": 608.5,
+      "rank": 5
+    },
+    {
+      "id": "sohar",
+      "name": "Sohar University",
+      "shortName": "SU",
+      "arabicName": "جامعة صحار",
+      "city": "Sohar",
+      "logoUrl": "https://upload.wikimedia.org/wikipedia/en/thumb/5/58/Sohar_University_Logo.png/300px-Sohar_University_Logo.png",
+      "totalPoints": 513.6,
+      "rank": 6
+    },
+    {
+      "id": "nu",
+      "name": "National University of Science and Technology",
+      "shortName": "NU",
+      "arabicName": "الجامعة الوطنية للعلوم والتكنولوجيا",
+      "city": "Bousher",
+      "logoUrl": "https://upload.wikimedia.org/wikipedia/en/thumb/8/87/National_University_of_Science_and_Technology_%28Oman%29_logo.png/300px-National_University_of_Science_and_Technology_%28Oman%29_logo.png",
+      "totalPoints": 376.5,
+      "rank": 7
+    },
+    {
+      "id": "muscat-uni",
+      "name": "Muscat University",
+      "shortName": "MU",
+      "arabicName": "جامعة مسقط",
+      "city": "Muscat",
+      "logoUrl": "https://upload.wikimedia.org/wikipedia/en/thumb/c/c2/Muscat_University_Logo.png/300px-Muscat_University_Logo.png",
+      "totalPoints": 356.5,
+      "rank": 8
+    }
+  ],
+  "competitions": [
+    {
+      "id": "comp-hackathon",
+      "title": "National Tech & Innovation Hackathon",
+      "arabicTitle": "هاكاثون الجامعات الوطنية للتقنية والابتكار",
+      "category": "Software & Innovation",
+      "weight": 2.0
+    },
+    {
+      "id": "comp-ctf",
+      "title": "National Cyber Shield CTF",
+      "arabicTitle": "درع عُمان الوطني للأمن السيبراني",
+      "category": "Cybersecurity",
+      "weight": 1.5
+    },
+    {
+      "id": "comp-ai",
+      "title": "Collegiate AI & Data Science Challenge",
+      "arabicTitle": "تحدي الذكاء الاصطناعي وعلم البيانات",
+      "category": "Artificial Intelligence",
+      "weight": 2.0
+    },
+    {
+      "id": "comp-robotics",
+      "title": "Autonomous Systems & Robotics Arena",
+      "arabicTitle": "تحدي الأنظمة الذكية والروبوتات",
+      "category": "Robotics & Hardware",
+      "weight": 1.2
+    },
+    {
+      "id": "comp-debate",
+      "title": "Inter-University Debates & Policy Innovation",
+      "arabicTitle": "مناظرات الجامعات الوطنية للسياسات والابتكار",
+      "category": "Academic & Leadership",
+      "weight": 1.0
+    }
+  ],
+  "university_scores": [
+    {
+      "id": "score-01",
+      "universityId": "squ",
+      "competitionId": "comp-hackathon",
+      "pointsEarned": 96.0
+    },
+    {
+      "id": "score-02",
+      "universityId": "squ",
+      "competitionId": "comp-ctf",
+      "pointsEarned": 94.0
+    },
+    {
+      "id": "score-03",
+      "universityId": "squ",
+      "competitionId": "comp-ai",
+      "pointsEarned": 98.0
+    },
+    {
+      "id": "score-04",
+      "universityId": "squ",
+      "competitionId": "comp-robotics",
+      "pointsEarned": 88.0
+    },
+    {
+      "id": "score-05",
+      "universityId": "squ",
+      "competitionId": "comp-debate",
+      "pointsEarned": 91.0
+    },
+    {
+      "id": "score-06",
+      "universityId": "utas",
+      "competitionId": "comp-hackathon",
+      "pointsEarned": 91.0
+    },
+    {
+      "id": "score-07",
+      "universityId": "utas",
+      "competitionId": "comp-ctf",
+      "pointsEarned": 89.0
+    },
+    {
+      "id": "score-08",
+      "universityId": "utas",
+      "competitionId": "comp-ai",
+      "pointsEarned": 93.0
+    },
+    {
+      "id": "score-09",
+      "universityId": "utas",
+      "competitionId": "comp-robotics",
+      "pointsEarned": 95.0
+    },
+    {
+      "id": "score-10",
+      "universityId": "utas",
+      "competitionId": "comp-debate",
+      "pointsEarned": 84.0
+    },
+    {
+      "id": "score-11",
+      "universityId": "unizwa",
+      "competitionId": "comp-hackathon",
+      "pointsEarned": 88.0
+    },
+    {
+      "id": "score-12",
+      "universityId": "unizwa",
+      "competitionId": "comp-ctf",
+      "pointsEarned": 86.0
+    },
+    {
+      "id": "score-13",
+      "universityId": "unizwa",
+      "competitionId": "comp-ai",
+      "pointsEarned": 87.0
+    },
+    {
+      "id": "score-14",
+      "universityId": "unizwa",
+      "competitionId": "comp-robotics",
+      "pointsEarned": 82.0
+    },
+    {
+      "id": "score-15",
+      "universityId": "unizwa",
+      "competitionId": "comp-debate",
+      "pointsEarned": 94.0
+    },
+    {
+      "id": "score-16",
+      "universityId": "gutech",
+      "competitionId": "comp-hackathon",
+      "pointsEarned": 84.0
+    },
+    {
+      "id": "score-17",
+      "universityId": "gutech",
+      "competitionId": "comp-ctf",
+      "pointsEarned": 90.0
+    },
+    {
+      "id": "score-18",
+      "universityId": "gutech",
+      "competitionId": "comp-ai",
+      "pointsEarned": 85.0
+    },
+    {
+      "id": "score-19",
+      "universityId": "gutech",
+      "competitionId": "comp-robotics",
+      "pointsEarned": 91.0
+    },
+    {
+      "id": "score-20",
+      "universityId": "gutech",
+      "competitionId": "comp-debate",
+      "pointsEarned": 78.0
+    },
+    {
+      "id": "score-21",
+      "universityId": "dhofar",
+      "competitionId": "comp-hackathon",
+      "pointsEarned": 79.0
+    },
+    {
+      "id": "score-22",
+      "universityId": "dhofar",
+      "competitionId": "comp-ctf",
+      "pointsEarned": 77.0
+    },
+    {
+      "id": "score-23",
+      "universityId": "dhofar",
+      "competitionId": "comp-ai",
+      "pointsEarned": 81.0
+    },
+    {
+      "id": "score-24",
+      "universityId": "dhofar",
+      "competitionId": "comp-robotics",
+      "pointsEarned": 75.0
+    },
+    {
+      "id": "score-25",
+      "universityId": "dhofar",
+      "competitionId": "comp-debate",
+      "pointsEarned": 83.0
+    },
+    {
+      "id": "score-26",
+      "universityId": "sohar",
+      "competitionId": "comp-hackathon",
+      "pointsEarned": 76.0
+    },
+    {
+      "id": "score-27",
+      "universityId": "sohar",
+      "competitionId": "comp-ctf",
+      "pointsEarned": 80.0
+    },
+    {
+      "id": "score-28",
+      "universityId": "sohar",
+      "competitionId": "comp-ai",
+      "pointsEarned": 74.0
+    },
+    {
+      "id": "score-29",
+      "universityId": "sohar",
+      "competitionId": "comp-robotics",
+      "pointsEarned": 78.0
+    },
+    {
+      "id": "score-30",
+      "universityId": "muscat-uni",
+      "competitionId": "comp-hackathon",
+      "pointsEarned": 82.0
+    },
+    {
+      "id": "score-31",
+      "universityId": "muscat-uni",
+      "competitionId": "comp-ctf",
+      "pointsEarned": 71.0
+    },
+    {
+      "id": "score-32",
+      "universityId": "muscat-uni",
+      "competitionId": "comp-debate",
+      "pointsEarned": 86.0
+    },
+    {
+      "id": "score-33",
+      "universityId": "nu",
+      "competitionId": "comp-hackathon",
+      "pointsEarned": 78.0
+    },
+    {
+      "id": "score-34",
+      "universityId": "nu",
+      "competitionId": "comp-ctf",
+      "pointsEarned": 83.0
+    },
+    {
+      "id": "score-35",
+      "universityId": "nu",
+      "competitionId": "comp-robotics",
+      "pointsEarned": 80.0
+    }
+  ]
+}
