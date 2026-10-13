@@ -38,21 +38,16 @@
 </head>
 <body class="bg-[#071326] text-sky-100 min-h-screen flex flex-col antialiased selection:bg-sky-500 selection:text-white">
 
-  <!-- NAVBAR -->
+  <!-- NAVBAR (No top logo) -->
   <header class="bg-[#071326]/90 backdrop-blur-md border-b border-sky-500/15 sticky top-0 z-30 shadow-lg shadow-black/20">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-      <!-- Logo & Title -->
-      <div class="flex items-center space-x-3">
-        <div class="w-10 h-10 rounded-xl bg-sky-500/15 border border-sky-400/30 text-white flex items-center justify-center text-xl shadow-md shadow-sky-500/10">
-          🏆
-        </div>
-        <div>
-          <h1 class="font-extrabold text-lg text-white leading-tight">University Leaderboard</h1>
-          <p class="text-xs text-sky-300/70 font-medium">Competition Standings</p>
-        </div>
+      <!-- Title -->
+      <div>
+        <h1 class="font-extrabold text-lg text-white leading-tight">University Leaderboard</h1>
+        <p class="text-xs text-sky-300/70 font-medium">Competition Standings</p>
       </div>
 
-      <!-- Public Actions -->
+      <!-- Public Refresh Action -->
       <div class="flex items-center space-x-2">
         <button id="btn-refresh" title="Refresh scores" class="p-2 rounded-xl text-sky-300 hover:text-white hover:bg-sky-500/15 border border-sky-500/20 transition">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -99,23 +94,28 @@
       </div>
     </section>
 
-    <!-- FULL LEADERBOARD TABLE -->
+    <!-- FULL LEADERBOARD TABLE (No horizontal scrolling, No menu bar) -->
     <section class="space-y-4">
+      <!-- Title, Badge, Export & Search Bar -->
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <h3 class="text-base font-bold text-white flex items-center gap-1.5">
-          <span>📊</span> All Participating Universities
-        </h3>
+        <div class="flex items-center gap-3">
+          <h3 class="text-lg font-bold text-white flex items-center gap-2">
+            <span>📊</span> All Participating Universities
+          </h3>
+          <span id="uni-count-badge" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-sky-500/15 text-sky-300 border border-sky-500/25">
+            8 Institutions
+          </span>
+        </div>
 
-        <!-- Search & Export Controls -->
         <div class="flex items-center gap-2">
-          <button id="btn-export-csv" title="Export as CSV" class="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-xl bg-[#0c2140] hover:bg-sky-500/20 border border-sky-500/25 text-sky-200 hover:text-white transition shadow-sm">
+          <button id="btn-export-csv" title="Export Standings as CSV" class="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-xl bg-[#0c2140] hover:bg-sky-500/20 border border-sky-500/25 text-sky-200 hover:text-white transition shadow-sm">
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
             </svg>
             <span>Export CSV</span>
           </button>
           <div class="relative w-full sm:w-64">
-            <input type="text" id="leaderboard-search" placeholder="Search university (Press '/')..." class="w-full pl-9 pr-8 py-2 text-xs rounded-xl bg-[#091930] border border-sky-500/20 text-white placeholder-sky-400/40 focus:outline-none focus:ring-2 focus:ring-sky-400/30 focus:border-sky-400 shadow-sm transition" />
+            <input type="text" id="leaderboard-search" placeholder="Search institution (Press '/')..." class="w-full pl-9 pr-8 py-2 text-xs rounded-xl bg-[#091930] border border-sky-500/20 text-white placeholder-sky-400/40 focus:outline-none focus:ring-2 focus:ring-sky-400/30 focus:border-sky-400 shadow-sm transition" />
             <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-sky-400/50">
               <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
@@ -126,242 +126,198 @@
         </div>
       </div>
 
-      <!-- Clean Leaderboard Table -->
-      <div class="bg-[#0c2140]/90 backdrop-blur-md rounded-2xl border border-sky-500/20 shadow-xl shadow-black/25 overflow-hidden">
-        <div class="overflow-x-auto">
-          <table class="w-full text-left border-collapse text-sm">
-            <thead>
-              <tr class="bg-sky-500/10 text-sky-200 text-xs font-semibold uppercase tracking-wider border-b border-sky-500/15">
-                <th onclick="sortTableBy('rank')" class="py-3 px-4 text-center w-16 sortable">Rank <span id="sort-icon-rank">⇅</span></th>
-                <th onclick="sortTableBy('name')" class="py-3 px-5 sortable">University <span id="sort-icon-name">⇅</span></th>
-                <th onclick="sortTableBy('city')" class="py-3 px-4 text-center sortable">Campus <span id="sort-icon-city">⇅</span></th>
-                <th onclick="sortTableBy('events')" class="py-3 px-4 text-center sortable">Events <span id="sort-icon-events">⇅</span></th>
-                <th onclick="sortTableBy('avgScore')" class="py-3 px-4 text-right sortable">Avg Raw <span id="sort-icon-avgScore">⇅</span></th>
-                <th onclick="sortTableBy('points')" class="py-3 px-5 text-right font-bold sortable">Total Points <span id="sort-icon-points">⇅</span></th>
-                <th class="py-3 px-4 text-center">Action</th>
-              </tr>
-            </thead>
-            <tbody id="leaderboard-tbody" class="divide-y divide-sky-500/10">
-              <!-- Rendered via JS -->
-            </tbody>
-          </table>
-        </div>
-        <div id="leaderboard-empty" class="hidden text-center py-10 text-xs text-sky-300/50">
-          No universities match your search.
+      <!-- Clean Leaderboard Table (No Horizontal Scrolling) -->
+      <div class="bg-[#0c2140]/90 backdrop-blur-md rounded-2xl border border-sky-500/20 shadow-xl overflow-hidden w-full">
+        <table class="w-full text-left border-collapse text-sm">
+          <thead>
+            <tr class="bg-[#091930]/90 text-sky-200 text-xs font-bold uppercase tracking-wider border-b border-sky-500/20">
+              <th onclick="sortTableBy('rank')" class="py-3 px-3 text-center w-14 sortable">Rank <span id="sort-icon-rank">⇅</span></th>
+              <th onclick="sortTableBy('name')" class="py-3 px-4 sortable">University <span id="sort-icon-name">⇅</span></th>
+              <th onclick="sortTableBy('events')" class="py-3 px-3 text-center w-28 sortable">Events <span id="sort-icon-events">⇅</span></th>
+              <th onclick="sortTableBy('avgScore')" class="py-3 px-3 text-right w-24 sortable">Avg <span id="sort-icon-avgScore">⇅</span></th>
+              <th onclick="sortTableBy('points')" class="py-3 px-4 text-right w-36 sortable">Total Points <span id="sort-icon-points">⇅</span></th>
+              <th class="py-3 px-3 text-center w-24">Details</th>
+            </tr>
+          </thead>
+          <tbody id="leaderboard-tbody" class="divide-y divide-sky-500/10">
+            <!-- Rendered via JS -->
+          </tbody>
+        </table>
+        <div id="leaderboard-empty" class="hidden text-center py-12 text-xs text-sky-300/50 space-y-2">
+          <p>No universities match your search criteria.</p>
+          <button onclick="document.getElementById('leaderboard-search').value=''; state.searchQuery=''; renderLeaderboard();" class="text-xs text-sky-400 hover:text-white underline">Reset Search</button>
         </div>
       </div>
     </section>
 
-    <!-- BOTTOM COMMITTEE ACCESS & ADMIN MANAGEMENT DRAWER -->
-    <section class="space-y-4 pt-6 border-t border-sky-500/15">
-      <div class="flex flex-col sm:flex-row items-center justify-between gap-3 p-4 rounded-2xl bg-[#0c2140]/60 border border-sky-500/15 backdrop-blur-sm">
-        <div class="flex items-center space-x-3">
-          <div class="w-8 h-8 rounded-lg bg-sky-500/15 border border-sky-400/25 flex items-center justify-center text-sm text-sky-300">
-            🔒
-          </div>
-          <div>
-            <div class="flex items-center gap-2">
-              <h4 class="font-bold text-xs text-white">Committee Administration</h4>
-              <span id="admin-status-pill" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/10 text-amber-400 border border-amber-500/20">Manual Sign-In Required</span>
-            </div>
-            <p class="text-[11px] text-sky-300/60">Authorized portal for scoring verification and league registration</p>
-          </div>
-        </div>
+    <!-- BOTTOM ADMIN ACCESS (Small, Discrete, Minimal) -->
+    <div class="pt-6 border-t border-sky-500/10 flex justify-center">
+      <button id="toggle-admin-btn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-sky-950/40 hover:bg-sky-500/15 text-sky-400/80 hover:text-white border border-sky-500/20 text-xs font-medium transition shadow-sm">
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+        </svg>
+        <span id="admin-btn-text">Admin Panel</span>
+      </button>
+    </div>
 
-        <button id="toggle-admin-btn" class="inline-flex items-center space-x-2 px-4 py-2 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 text-sky-200 hover:text-white border border-sky-400/30 text-xs font-semibold transition shadow-sm">
-          <svg class="w-3.5 h-3.5 text-sky-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
-          </svg>
-          <span id="admin-btn-text">Admin Panel</span>
+    <!-- ADMIN DRAWER (Compact, Clean, Minimal Detail) -->
+    <section id="admin-container" class="hidden max-w-2xl mx-auto bg-[#0c2140] rounded-xl border border-sky-500/20 p-5 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between pb-3 border-b border-sky-500/15">
+        <div class="flex items-center gap-2">
+          <span class="text-xs">🔒</span>
+          <h3 class="text-xs font-bold uppercase tracking-wider text-white">Admin Management</h3>
+          <span id="admin-status-pill" class="px-2 py-0.5 rounded text-[10px] font-medium bg-sky-500/10 text-sky-400 border border-sky-500/20">Sign-In Required</span>
+        </div>
+        <button id="admin-logout-btn" class="hidden text-xs text-rose-400 hover:text-rose-300 font-semibold px-2.5 py-1 rounded border border-rose-500/30 hover:bg-rose-500/10 transition">
+          Log Out
         </button>
       </div>
 
-      <!-- ADMIN CONTAINER DRAWER (Positioned at bottom) -->
-      <section id="admin-container" class="hidden bg-[#0c2140] rounded-2xl border border-sky-500/25 shadow-2xl p-6 space-y-6">
-        <div class="flex items-center justify-between pb-4 border-b border-sky-500/15">
+      <!-- Admin Login Form (Compact, No Demo Credentials Hint) -->
+      <div id="admin-login-view" class="max-w-xs mx-auto py-2 space-y-3">
+        <form id="admin-login-form" class="space-y-3">
           <div>
-            <h3 class="text-lg font-bold text-white flex items-center gap-2">
-              <span>⚙️</span> Committee Management Portal
-            </h3>
-            <p class="text-xs text-sky-300/70">Record tournament scores and administer institutional registries</p>
+            <label class="block text-xs font-medium text-sky-200 mb-1">Username</label>
+            <input type="text" id="admin-username" placeholder="Username" required class="w-full px-3 py-1.5 text-xs rounded-lg bg-[#091930] border border-sky-500/25 text-white placeholder-sky-400/40 focus:outline-none focus:border-sky-400 transition" />
           </div>
-          <button id="admin-logout-btn" class="hidden text-xs text-rose-400 hover:text-rose-300 font-semibold px-3 py-1.5 rounded-lg border border-rose-500/30 hover:bg-rose-500/10 transition">
-            Log Out
+          <div>
+            <label class="block text-xs font-medium text-sky-200 mb-1">Password</label>
+            <input type="password" id="admin-password" placeholder="Password" required class="w-full px-3 py-1.5 text-xs rounded-lg bg-[#091930] border border-sky-500/25 text-white placeholder-sky-400/40 focus:outline-none focus:border-sky-400 transition" />
+          </div>
+          <button type="submit" class="w-full py-2 rounded-lg bg-sky-600 hover:bg-sky-500 text-white font-semibold text-xs transition shadow-sm">
+            Sign In
+          </button>
+        </form>
+      </div>
+
+      <!-- Admin Content (Shown when logged in) -->
+      <div id="admin-authenticated-view" class="hidden space-y-4">
+        <!-- Tab Navigation -->
+        <div class="flex border-b border-sky-500/15 space-x-4 text-xs font-medium">
+          <button id="tab-btn-scores" onclick="switchAdminTab('scores')" class="pb-2 text-amber-400 border-b-2 border-amber-400 font-bold">
+            Record Scores
+          </button>
+          <button id="tab-btn-unis" onclick="switchAdminTab('unis')" class="pb-2 text-sky-300/70 hover:text-white border-b-2 border-transparent">
+            Universities
+          </button>
+          <button id="tab-btn-comps" onclick="switchAdminTab('comps')" class="pb-2 text-sky-300/70 hover:text-white border-b-2 border-transparent">
+            Competitions
           </button>
         </div>
 
-        <!-- Admin Login Form (Shown when logged out) -->
-        <div id="admin-login-view" class="max-w-sm mx-auto py-4 space-y-4">
-          <form id="admin-login-form" class="space-y-3">
+        <!-- TAB 1: RECORD SCORES -->
+        <div id="tab-content-scores" class="space-y-4">
+          <form id="admin-score-form" class="grid grid-cols-1 sm:grid-cols-4 gap-2.5 items-end bg-[#091930]/80 p-3 rounded-lg border border-sky-500/20">
             <div>
-              <label class="block text-xs font-semibold text-sky-200 mb-1">Username</label>
-              <input type="text" id="admin-username" placeholder="admin" required class="w-full px-3 py-2 text-xs rounded-xl bg-[#091930] border border-sky-500/25 text-white placeholder-sky-400/40 focus:outline-none focus:ring-2 focus:ring-sky-400/25 focus:border-sky-400 transition" />
+              <label class="block text-[11px] font-medium text-sky-300/80 mb-1">University</label>
+              <select id="score-uni-select" required class="w-full px-2 py-1.5 text-xs rounded bg-[#071326] border border-sky-500/25 text-white focus:outline-none focus:border-sky-400"></select>
             </div>
             <div>
-              <label class="block text-xs font-semibold text-sky-200 mb-1">Password</label>
-              <input type="password" id="admin-password" placeholder="••••••••" required class="w-full px-3 py-2 text-xs rounded-xl bg-[#091930] border border-sky-500/25 text-white placeholder-sky-400/40 focus:outline-none focus:ring-2 focus:ring-sky-400/25 focus:border-sky-400 transition" />
-              <p class="text-[11px] text-sky-300/50 mt-1">Default demo: <span class="font-mono text-sky-300">admin / password123</span></p>
+              <label class="block text-[11px] font-medium text-sky-300/80 mb-1">Competition</label>
+              <select id="score-comp-select" required class="w-full px-2 py-1.5 text-xs rounded bg-[#071326] border border-sky-500/25 text-white focus:outline-none focus:border-sky-400"></select>
             </div>
-            <button type="submit" class="w-full py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-semibold text-xs shadow-md shadow-sky-600/20 transition">
-              Log In as Committee Administrator
+            <div>
+              <label class="block text-[11px] font-medium text-sky-300/80 mb-1">Points (0 - 100)</label>
+              <input type="number" step="0.1" min="0" max="100" id="score-points-input" placeholder="e.g. 90" required class="w-full px-2 py-1.5 text-xs rounded bg-[#071326] border border-sky-500/25 text-white focus:outline-none focus:border-sky-400" />
+            </div>
+            <button type="submit" class="w-full py-1.5 rounded bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs transition">
+              Save Score
             </button>
           </form>
+          <div id="score-preview-calc" class="text-[11px] text-sky-300/50 font-mono"></div>
+
+          <div class="border border-sky-500/20 rounded-lg overflow-hidden max-h-48 overflow-y-auto">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-sky-500/10 text-sky-200 sticky top-0 border-b border-sky-500/15">
+                <tr>
+                  <th class="py-2 px-3">University</th>
+                  <th class="py-2 px-3">Event</th>
+                  <th class="py-2 px-2 text-center">Raw</th>
+                  <th class="py-2 px-2 text-center">Weight</th>
+                  <th class="py-2 px-3 text-right">Weighted</th>
+                  <th class="py-2 px-3 text-right">Action</th>
+                </tr>
+              </thead>
+              <tbody id="admin-scores-tbody" class="divide-y divide-sky-500/10"></tbody>
+            </table>
+          </div>
         </div>
 
-        <!-- Admin Content (Shown when logged in) -->
-        <div id="admin-authenticated-view" class="hidden space-y-6">
-          <!-- Tab Navigation -->
-          <div class="flex border-b border-sky-500/15 space-x-6 text-xs font-semibold">
-            <button id="tab-btn-scores" onclick="switchAdminTab('scores')" class="pb-3 text-amber-400 border-b-2 border-amber-400 font-bold">
-              Record Scores
-            </button>
-            <button id="tab-btn-unis" onclick="switchAdminTab('unis')" class="pb-3 text-sky-300/70 hover:text-white border-b-2 border-transparent font-medium">
-              Institutions
-            </button>
-            <button id="tab-btn-comps" onclick="switchAdminTab('comps')" class="pb-3 text-sky-300/70 hover:text-white border-b-2 border-transparent font-medium">
-              Tournaments
-            </button>
-          </div>
-
-          <!-- TAB 1: RECORD SCORES -->
-          <div id="tab-content-scores" class="space-y-6">
-            <div class="bg-[#091930]/80 p-4 rounded-xl border border-sky-500/20">
-              <h4 class="text-xs font-bold uppercase tracking-wider text-sky-200 mb-3">Add / Update Score</h4>
-              <form id="admin-score-form" class="grid grid-cols-1 sm:grid-cols-4 gap-3 items-end">
-                <div>
-                  <label class="block text-xs font-medium text-sky-300/80 mb-1">University</label>
-                  <select id="score-uni-select" required class="w-full px-2.5 py-2 text-xs rounded-lg bg-[#071326] border border-sky-500/25 text-white focus:outline-none focus:border-sky-400">
-                    <!-- JS populated -->
-                  </select>
-                </div>
-                <div>
-                  <label class="block text-xs font-medium text-sky-300/80 mb-1">Competition</label>
-                  <select id="score-comp-select" required class="w-full px-2.5 py-2 text-xs rounded-lg bg-[#071326] border border-sky-500/25 text-white focus:outline-none focus:border-sky-400">
-                    <!-- JS populated -->
-                  </select>
-                </div>
-                <div>
-                  <label class="block text-xs font-medium text-sky-300/80 mb-1">Points Earned (0 - 100)</label>
-                  <input type="number" step="0.1" min="0" max="100" id="score-points-input" placeholder="e.g. 90" required class="w-full px-2.5 py-2 text-xs rounded-lg bg-[#071326] border border-sky-500/25 text-white focus:outline-none focus:border-sky-400" />
-                </div>
-                <button type="submit" class="w-full py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs shadow-sm transition">
-                  Save Score
-                </button>
-              </form>
-              <div id="score-preview-calc" class="mt-2 text-[11px] text-sky-300/60 font-mono">
-                Enter details to preview calculated contribution.
-              </div>
-            </div>
-
-            <!-- Recorded Scores List -->
+        <!-- TAB 2: UNIVERSITIES -->
+        <div id="tab-content-unis" class="hidden space-y-4">
+          <form id="admin-add-uni-form" class="grid grid-cols-1 sm:grid-cols-4 gap-2.5 items-end bg-[#091930]/80 p-3 rounded-lg border border-sky-500/20">
             <div>
-              <h4 class="text-xs font-bold uppercase tracking-wider text-sky-300/70 mb-2">Recent Scores Log</h4>
-              <div class="border border-sky-500/20 rounded-xl overflow-hidden max-h-60 overflow-y-auto">
-                <table class="w-full text-left text-xs">
-                  <thead class="bg-sky-500/10 text-sky-200 font-semibold sticky top-0 border-b border-sky-500/15">
-                    <tr>
-                      <th class="py-2.5 px-3">University</th>
-                      <th class="py-2.5 px-3">Event</th>
-                      <th class="py-2.5 px-3 text-center">Raw</th>
-                      <th class="py-2.5 px-3 text-center">Weight</th>
-                      <th class="py-2.5 px-3 text-right">Weighted</th>
-                      <th class="py-2.5 px-3 text-right">Action</th>
-                    </tr>
-                  </thead>
-                  <tbody id="admin-scores-tbody" class="divide-y divide-sky-500/10">
-                    <!-- JS populated -->
-                  </tbody>
-                </table>
-              </div>
+              <label class="block text-[11px] font-medium text-sky-300/80 mb-1">Name</label>
+              <input type="text" id="uni-name-input" placeholder="Name" required class="w-full px-2 py-1.5 text-xs rounded bg-[#071326] border border-sky-500/25 text-white focus:outline-none focus:border-sky-400" />
             </div>
+            <div>
+              <label class="block text-[11px] font-medium text-sky-300/80 mb-1">Acronym</label>
+              <input type="text" id="uni-short-input" placeholder="e.g. MU" class="w-full px-2 py-1.5 text-xs rounded bg-[#071326] border border-sky-500/25 text-white focus:outline-none focus:border-sky-400" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-medium text-sky-300/80 mb-1">Campus</label>
+              <input type="text" id="uni-city-input" placeholder="City" class="w-full px-2 py-1.5 text-xs rounded bg-[#071326] border border-sky-500/25 text-white focus:outline-none focus:border-sky-400" />
+            </div>
+            <button type="submit" class="w-full py-1.5 rounded bg-sky-600 hover:bg-sky-500 text-white font-semibold text-xs transition">
+              Register
+            </button>
+          </form>
+
+          <div class="border border-sky-500/20 rounded-lg overflow-hidden max-h-48 overflow-y-auto">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-sky-500/10 text-sky-200 sticky top-0 border-b border-sky-500/15">
+                <tr>
+                  <th class="py-2 px-3">University</th>
+                  <th class="py-2 px-3 text-center">Campus</th>
+                  <th class="py-2 px-3 text-right">Points</th>
+                  <th class="py-2 px-3 text-right">Action</th>
+                </tr>
+              </thead>
+              <tbody id="admin-universities-tbody" class="divide-y divide-sky-500/10"></tbody>
+            </table>
           </div>
-
-          <!-- TAB 2: UNIVERSITIES -->
-          <div id="tab-content-unis" class="hidden space-y-4">
-            <div class="bg-[#091930]/80 p-4 rounded-xl border border-sky-500/20">
-              <h4 class="text-xs font-bold uppercase tracking-wider text-sky-200 mb-3">Register New Institution</h4>
-              <form id="admin-add-uni-form" class="grid grid-cols-1 sm:grid-cols-4 gap-3 items-end">
-                <div>
-                  <label class="block text-xs font-medium text-sky-300/80 mb-1">Name</label>
-                  <input type="text" id="uni-name-input" placeholder="e.g. Muscat University" required class="w-full px-2.5 py-2 text-xs rounded-lg bg-[#071326] border border-sky-500/25 text-white focus:outline-none focus:border-sky-400" />
-                </div>
-                <div>
-                  <label class="block text-xs font-medium text-sky-300/80 mb-1">Acronym / Code</label>
-                  <input type="text" id="uni-short-input" placeholder="e.g. MU" class="w-full px-2.5 py-2 text-xs rounded-lg bg-[#071326] border border-sky-500/25 text-white focus:outline-none focus:border-sky-400" />
-                </div>
-                <div>
-                  <label class="block text-xs font-medium text-sky-300/80 mb-1">Campus City</label>
-                  <input type="text" id="uni-city-input" placeholder="e.g. Muscat" class="w-full px-2.5 py-2 text-xs rounded-lg bg-[#071326] border border-sky-500/25 text-white focus:outline-none focus:border-sky-400" />
-                </div>
-                <button type="submit" class="w-full py-2 rounded-lg bg-sky-600 hover:bg-sky-500 text-white font-semibold text-xs shadow-sm transition">
-                  Register
-                </button>
-              </form>
-            </div>
-
-            <div class="border border-sky-500/20 rounded-xl overflow-hidden max-h-60 overflow-y-auto">
-              <table class="w-full text-left text-xs">
-                <thead class="bg-sky-500/10 text-sky-200 font-semibold sticky top-0 border-b border-sky-500/15">
-                  <tr>
-                    <th class="py-2.5 px-3">University</th>
-                    <th class="py-2.5 px-3 text-center">Campus</th>
-                    <th class="py-2.5 px-3 text-right">Current Total</th>
-                    <th class="py-2.5 px-3 text-right">Action</th>
-                  </tr>
-                </thead>
-                <tbody id="admin-universities-tbody" class="divide-y divide-sky-500/10">
-                  <!-- JS populated -->
-                </tbody>
-              </table>
-            </div>
-          </div>
-
-          <!-- TAB 3: COMPETITIONS -->
-          <div id="tab-content-comps" class="hidden space-y-4">
-            <div class="bg-[#091930]/80 p-4 rounded-xl border border-sky-500/20">
-              <h4 class="text-xs font-bold uppercase tracking-wider text-sky-200 mb-3">Add Tournament Discipline</h4>
-              <form id="admin-add-comp-form" class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-end">
-                <div>
-                  <label class="block text-xs font-medium text-sky-300/80 mb-1">Discipline Title</label>
-                  <input type="text" id="comp-title-input" placeholder="e.g. AI Challenge" required class="w-full px-2.5 py-2 text-xs rounded-lg bg-[#071326] border border-sky-500/25 text-white focus:outline-none focus:border-sky-400" />
-                </div>
-                <div>
-                  <label class="block text-xs font-medium text-sky-300/80 mb-1">Weight Factor (0.5 - 5.0)</label>
-                  <input type="number" step="0.1" min="0.5" max="5.0" id="comp-weight-input" value="1.0" required class="w-full px-2.5 py-2 text-xs rounded-lg bg-[#071326] border border-sky-500/25 text-white focus:outline-none focus:border-sky-400" />
-                </div>
-                <button type="submit" class="w-full py-2 rounded-lg bg-sky-600 hover:bg-sky-500 text-white font-semibold text-xs shadow-sm transition">
-                  Create Tournament
-                </button>
-              </form>
-            </div>
-
-            <div class="border border-sky-500/20 rounded-xl overflow-hidden max-h-60 overflow-y-auto">
-              <table class="w-full text-left text-xs">
-                <thead class="bg-sky-500/10 text-sky-200 font-semibold sticky top-0 border-b border-sky-500/15">
-                  <tr>
-                    <th class="py-2.5 px-3">Tournament Discipline</th>
-                    <th class="py-2.5 px-3 text-center">Multiplier</th>
-                    <th class="py-2.5 px-3 text-right">Action</th>
-                  </tr>
-                </thead>
-                <tbody id="admin-competitions-tbody" class="divide-y divide-sky-500/10">
-                  <!-- JS populated -->
-                </tbody>
-              </table>
-            </div>
-          </div>
-
         </div>
-      </section>
+
+        <!-- TAB 3: COMPETITIONS -->
+        <div id="tab-content-comps" class="hidden space-y-4">
+          <form id="admin-add-comp-form" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 items-end bg-[#091930]/80 p-3 rounded-lg border border-sky-500/20">
+            <div>
+              <label class="block text-[11px] font-medium text-sky-300/80 mb-1">Discipline Title</label>
+              <input type="text" id="comp-title-input" placeholder="Title" required class="w-full px-2 py-1.5 text-xs rounded bg-[#071326] border border-sky-500/25 text-white focus:outline-none focus:border-sky-400" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-medium text-sky-300/80 mb-1">Weight Factor (0.5 - 5.0)</label>
+              <input type="number" step="0.1" min="0.5" max="5.0" id="comp-weight-input" value="1.0" required class="w-full px-2 py-1.5 text-xs rounded bg-[#071326] border border-sky-500/25 text-white focus:outline-none focus:border-sky-400" />
+            </div>
+            <button type="submit" class="w-full py-1.5 rounded bg-sky-600 hover:bg-sky-500 text-white font-semibold text-xs transition">
+              Create
+            </button>
+          </form>
+
+          <div class="border border-sky-500/20 rounded-lg overflow-hidden max-h-48 overflow-y-auto">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-sky-500/10 text-sky-200 sticky top-0 border-b border-sky-500/15">
+                <tr>
+                  <th class="py-2 px-3">Competition</th>
+                  <th class="py-2 px-3 text-center">Weight</th>
+                  <th class="py-2 px-3 text-right">Action</th>
+                </tr>
+              </thead>
+              <tbody id="admin-competitions-tbody" class="divide-y divide-sky-500/10"></tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
     </section>
 
   </main>
 
-  <!-- CLEAN FOOTER -->
-  <footer class="mt-auto border-t border-sky-500/15 bg-[#071326] py-6 text-center text-xs text-sky-300/60">
+  <!-- CLEAN MINIMAL FOOTER -->
+  <footer class="mt-auto border-t border-sky-500/15 bg-[#071326] py-5 text-center text-xs text-sky-300/60">
     <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
-      <span>🏛️ Sultanate of Oman Inter-University Championship Standings</span>
-      <span>Accreditation Formula: <code class="text-sky-400 font-mono font-medium">Σ(Points × Weight)</code></span>
+      <span>🏛️ Sultanate of Oman Inter-University Championship</span>
+      <span class="text-sky-300/40 text-[11px]">Official Standings</span>
     </div>
   </footer>
 

@@ -42,10 +42,8 @@ function escapeHtml(str) {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-  // Purge any stored tokens to guarantee manual credential requirement
-  state.adminToken = null;
-  localStorage.removeItem('leaderboard_admin_token');
-  localStorage.removeItem('theme_preference');
+  // Restore session token if valid for current browser session
+  state.adminToken = sessionStorage.getItem('leaderboard_admin_token') || null;
   
   // Clear any cached credentials from inputs
   const uInput = document.getElementById('admin-username');
@@ -55,6 +53,17 @@ document.addEventListener('DOMContentLoaded', () => {
 
   initApp();
   setupEventListeners();
+
+  // Auto-refresh dashboard data every 10 seconds
+  setInterval(async () => {
+    await fetchLeaderboardData();
+    renderPodium();
+    renderCompetitorsTicker();
+    renderLeaderboard();
+    if (state.adminToken) {
+      renderAdminTables();
+    }
+  }, 10000);
 });
 
 async function initApp() {
@@ -391,78 +400,91 @@ function renderLeaderboard() {
   }
   if (empty) empty.classList.add('hidden');
 
+  const countBadge = document.getElementById('uni-count-badge');
+  if (countBadge) {
+    countBadge.textContent = `${filtered.length} ${filtered.length === 1 ? 'Institution' : 'Institutions'}`;
+  }
+
   const leaderPoints = state.universities.length > 0 ? state.universities[0].totalPoints : 1;
 
   tbody.innerHTML = filtered.map(uni => {
     let rankBadge = '';
     if (uni.rank === 1) {
-      rankBadge = `<span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-amber-500/20 text-amber-500 font-extrabold text-xs border border-amber-500/40 shadow-sm">01</span>`;
+      rankBadge = `<div class="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-gradient-to-br from-amber-400 to-amber-600 text-slate-950 font-black text-xs shadow-md shadow-amber-500/20">01</div>`;
     } else if (uni.rank === 2) {
-      rankBadge = `<span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-slate-400/20 text-slate-300 border border-slate-400/40">02</span>`;
+      rankBadge = `<div class="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-gradient-to-br from-slate-200 to-slate-400 text-slate-950 font-black text-xs shadow-md shadow-slate-400/20">02</div>`;
     } else if (uni.rank === 3) {
-      rankBadge = `<span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-orange-500/20 text-orange-500 border border-orange-500/40">03</span>`;
+      rankBadge = `<div class="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-gradient-to-br from-amber-600 to-orange-700 text-white font-black text-xs shadow-md shadow-orange-600/20">03</div>`;
     } else {
-      rankBadge = `<span class="text-xs font-mono font-bold text-slate-500 theme-text-muted">#${uni.rank < 10 ? '0' + uni.rank : uni.rank}</span>`;
+      rankBadge = `<div class="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-sky-950/80 text-sky-300 font-mono font-bold text-xs border border-sky-500/25">#${uni.rank < 10 ? '0' + uni.rank : uni.rank}</div>`;
     }
 
     const count = uni.scoresCount || 0;
     const totalComps = state.competitions.length;
-    const avatar = getInstitutionAvatarHtml(uni, 'w-9 h-9', 'text-[11px]');
+    const avatar = getInstitutionAvatarHtml(uni, 'w-10 h-10', 'text-xs');
     const city = uni.city || 'Muscat';
     const arabic = uni.arabicName || '';
     const pctOfLeader = leaderPoints > 0 ? Math.round((uni.totalPoints / leaderPoints) * 100) : 0;
 
     return `
       <tr data-uni-id="${escapeHtml(uni.id)}" class="uni-card-trigger modern-table-row cursor-pointer group">
-        <td class="py-4 px-4 text-center whitespace-nowrap">
+        <td class="py-3 px-3 text-center">
           ${rankBadge}
         </td>
 
-        <td class="py-4 px-5">
-          <div class="flex items-center space-x-3.5">
+        <td class="py-3 px-4">
+          <div class="flex items-center space-x-3">
             ${avatar}
             <div class="min-w-0">
-              <div class="flex items-center gap-2">
-                <span class="font-bold text-white theme-text-main text-sm group-hover:text-amber-500 dark:group-hover:text-amber-400 transition truncate">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="font-bold text-white text-sm group-hover:text-sky-300 transition truncate">
                   ${escapeHtml(uni.name)}
                 </span>
-                ${uni.shortName ? `<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-white/[0.06] text-slate-400 border border-white/[0.1] uppercase">${escapeHtml(uni.shortName)}</span>` : ''}
+                ${uni.shortName ? `<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-sky-500/15 text-sky-300 border border-sky-500/25 uppercase">${escapeHtml(uni.shortName)}</span>` : ''}
               </div>
-              ${arabic ? `<div class="text-[11px] text-slate-400 theme-text-muted font-medium truncate">${escapeHtml(arabic)}</div>` : ''}
+              <div class="flex items-center gap-1.5 text-[11px] text-sky-300/60 mt-0.5">
+                <span>📍 ${escapeHtml(city)}</span>
+                ${arabic ? `<span>• ${escapeHtml(arabic)}</span>` : ''}
+              </div>
             </div>
           </div>
         </td>
 
-        <td class="py-4 px-4 text-center whitespace-nowrap">
-          <span class="text-xs text-slate-400 theme-text-muted font-medium">${escapeHtml(city)}</span>
+        <td class="py-3 px-3 text-center">
+          ${count === totalComps ? `
+            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-xs font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+              ${count} / ${totalComps}
+            </span>
+          ` : `
+            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-xs font-medium bg-[#091930] text-sky-300 border border-sky-500/20">
+              <span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span>
+              ${count} / ${totalComps}
+            </span>
+          `}
         </td>
 
-        <td class="py-4 px-4 text-center whitespace-nowrap">
-          <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-semibold ${count === totalComps ? 'bg-emerald-500/10 text-emerald-500 border border-emerald-500/20' : 'bg-white/[0.04] text-slate-400 border border-white/[0.08]'}">
-            <span class="tabular-nums font-mono">${count} / ${totalComps}</span>
-          </div>
+        <td class="py-3 px-3 text-right">
+          <span class="text-sm font-mono font-bold text-sky-100 tabular-nums">${uni.avgRawScore}</span>
+          <span class="text-[10px] text-sky-400/60 font-mono ml-0.5">/100</span>
         </td>
 
-        <td class="py-4 px-4 text-right whitespace-nowrap">
-          <span class="text-xs font-mono font-bold text-slate-300 theme-text-sub tabular-nums">${uni.avgRawScore}</span>
-          <span class="text-[10px] text-slate-500 theme-text-muted font-medium">/ 100</span>
-        </td>
-
-        <td class="py-4 px-5 text-right whitespace-nowrap">
+        <td class="py-3 px-4 text-right">
           <div class="flex flex-col items-end">
-            <div>
-              <span class="text-base font-black text-white theme-text-main tabular-nums">${uni.totalPoints.toLocaleString()}</span>
-              <span class="text-[10px] text-amber-500 dark:text-amber-400 font-bold uppercase ml-0.5 font-mono">pts</span>
+            <div class="flex items-baseline gap-1">
+              <span class="text-base font-black text-white tabular-nums font-mono">${uni.totalPoints.toLocaleString()}</span>
+              <span class="text-[10px] font-bold text-amber-400 uppercase font-sans">pts</span>
             </div>
-            <div class="w-24 bg-white/[0.06] rounded-full h-1 mt-1 overflow-hidden">
-              <div class="bg-gradient-to-r from-emerald-500 to-amber-500 h-1 rounded-full" style="width: ${pctOfLeader}%"></div>
+            <div class="w-20 bg-sky-950/90 rounded-full h-1 mt-1 overflow-hidden border border-sky-500/20">
+              <div class="bg-gradient-to-r from-sky-400 to-amber-400 h-1 rounded-full" style="width: ${pctOfLeader}%"></div>
             </div>
           </div>
         </td>
 
-        <td class="py-4 px-4 text-center whitespace-nowrap">
-          <button class="px-2.5 py-1 rounded-lg text-xs font-semibold text-slate-300 hover:text-white border border-white/[0.1] hover:border-white/[0.2] bg-white/[0.03] group-hover:bg-white/[0.08] transition">
-            Details →
+        <td class="py-3 px-3 text-center">
+          <button class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-medium text-sky-200 group-hover:text-white bg-sky-500/10 group-hover:bg-sky-500/25 border border-sky-500/25 transition">
+            <span>Details</span>
+            <svg class="w-3 h-3 group-hover:translate-x-0.5 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
           </button>
         </td>
       </tr>
@@ -470,11 +492,13 @@ function renderLeaderboard() {
   }).join('');
 }
 
-function setLeaderboardFilter(filterType) {
+function setLeaderboardFilter(filterType, btnEl) {
   state.activeFilter = filterType;
   document.querySelectorAll('.filter-chip').forEach(btn => btn.classList.remove('active'));
   
-  if (event && event.target) {
+  if (btnEl) {
+    btnEl.classList.add('active');
+  } else if (typeof event !== 'undefined' && event && event.target) {
     const clickedBtn = event.target.closest('.filter-chip');
     if (clickedBtn) clickedBtn.classList.add('active');
   }
@@ -643,29 +667,20 @@ function closeBreakdownModal() {
   if (modal) modal.classList.add('hidden');
 }
 
-// --- ADMIN PORTAL LOGIC (BOTTOM DRAWER - STRICTLY MANUAL SIGN IN) ---
+// --- ADMIN PORTAL LOGIC (BOTTOM DRAWER - MINIMAL & CLEAN) ---
 function toggleAdminPanel() {
   const adminContainer = document.getElementById('admin-container');
   const btnText = document.getElementById('admin-btn-text');
-  const uInput = document.getElementById('admin-username');
-  const pInput = document.getElementById('admin-password');
   state.isAdminOpen = !state.isAdminOpen;
 
   if (state.isAdminOpen) {
     adminContainer.classList.remove('hidden');
-    if (btnText) btnText.textContent = 'Close Admin Panel';
-    // Clear inputs and guarantee manual sign-in prompt
-    if (uInput) uInput.value = '';
-    if (pInput) pInput.value = '';
+    if (btnText) btnText.textContent = 'Close Admin';
     checkAuthStatus();
     adminContainer.scrollIntoView({ behavior: 'smooth' });
   } else {
     adminContainer.classList.add('hidden');
     if (btnText) btnText.textContent = 'Admin Panel';
-    // Closing the panel clears any active session for security
-    if (state.adminToken) {
-      handleAdminLogout(false);
-    }
   }
 }
 
@@ -676,10 +691,10 @@ function switchAdminTab(tabName) {
     const content = document.getElementById(`tab-content-${t}`);
     if (btn && content) {
       if (t === tabName) {
-        btn.className = 'pb-3 text-amber-400 border-b-2 border-amber-400 font-bold';
+        btn.className = 'pb-2 text-amber-400 border-b-2 border-amber-400 font-bold';
         content.classList.remove('hidden');
       } else {
-        btn.className = 'pb-3 text-sky-300/70 hover:text-white border-b-2 border-transparent font-medium';
+        btn.className = 'pb-2 text-sky-300/70 hover:text-white border-b-2 border-transparent';
         content.classList.add('hidden');
       }
     }
@@ -697,16 +712,16 @@ function checkAuthStatus() {
     if (loginSection) loginSection.classList.add('hidden');
     if (logoutBtn) logoutBtn.classList.remove('hidden');
     if (pill) {
-      pill.textContent = 'Committee Authenticated';
-      pill.className = 'px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20';
+      pill.textContent = 'Authenticated';
+      pill.className = 'px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30';
     }
   } else {
     if (authSection) authSection.classList.add('hidden');
     if (loginSection) loginSection.classList.remove('hidden');
     if (logoutBtn) logoutBtn.classList.add('hidden');
     if (pill) {
-      pill.textContent = 'Manual Sign-In Required';
-      pill.className = 'px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/10 text-amber-400 border border-amber-500/20';
+      pill.textContent = 'Sign-In Required';
+      pill.className = 'px-2 py-0.5 rounded text-[10px] font-medium bg-sky-500/10 text-sky-400 border border-sky-500/20';
     }
   }
 }
@@ -721,17 +736,17 @@ async function handleAdminLogin(username, password) {
     const result = await res.json();
     if (result.success) {
       state.adminToken = result.token;
-      // Clear password field immediately from DOM
+      sessionStorage.setItem('leaderboard_admin_token', result.token);
       const pInput = document.getElementById('admin-password');
       if (pInput) pInput.value = '';
-      showToast('Manual verification successful • Welcome Committee Member', 'success');
+      showToast('Authenticated successfully', 'success');
       checkAuthStatus();
       renderAdminDropdowns();
       renderAdminTables();
     } else {
       const pInput = document.getElementById('admin-password');
       if (pInput) pInput.value = '';
-      showToast(result.error || 'Authentication rejected: Invalid credentials', 'error');
+      showToast(result.error || 'Invalid credentials', 'error');
     }
   } catch (err) {
     showToast('Network error during authentication', 'error');
@@ -746,7 +761,7 @@ function handleAdminLogout(notify = true) {
     }).catch(() => {});
   }
   state.adminToken = null;
-  localStorage.removeItem('leaderboard_admin_token');
+  sessionStorage.removeItem('leaderboard_admin_token');
   const uInput = document.getElementById('admin-username');
   const pInput = document.getElementById('admin-password');
   if (uInput) uInput.value = '';
