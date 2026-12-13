@@ -1,53 +1,90 @@
 /* 
-  Sultanate of Oman Inter-University Championship
-  Modern Tournament Design System (Obsidian Dark & Clean Studio Light)
-  High-Contrast, Bespoke Typography & Smooth Micro-Interactions
+  GUfest 2026 Tournament Design System
+  High-Visibility Stadium Daylight Display (Optimized for Outdoor Sunlight & Big Screens)
+  
+  Primary Font: Helvetica Neue
+  Secondary Font: Myriad Pro
+  
+  Primary Colors:
+    #0054A9 (Vibrant Royal Blue)
+    #2C5697 (Cobalt Slate Blue)
+    #8BB6E2 (Soft Ice Sky Blue)
+
+  Secondary Colors:
+    #9FA1A2 (Slate Gray)
+    #D9D8D6 (Light Platinum Silver)
 */
 
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+@font-face {
+  font-family: 'Helvetica Neue';
+  src: local('Helvetica Neue'), local('HelveticaNeue'), local('Helvetica Neue Roman'), local('Arial');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Myriad Pro';
+  src: local('Myriad Pro'), local('MyriadPro-Regular'), local('Myriad'), local('Segoe UI');
+  font-display: swap;
+}
 
 :root {
-  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-mono: 'JetBrains Mono', monospace;
+  --font-primary: 'Helvetica Neue', Helvetica, -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+  --font-secondary: 'Myriad Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-sans: var(--font-primary);
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   
-  /* Cohesive Dark Blue & Light Blue Palette (Comfortable, Friendly, Modern) */
-  --bg-page: #071326;                 /* Deep oceanic dark blue background */
-  --bg-surface: #0c2140;              /* Rich dark sapphire blue card surface */
-  --bg-card: rgba(12, 33, 64, 0.85);  /* Frosted dark blue card glass */
-  --bg-card-solid: #0c2140;
-  --bg-input: #091930;                /* Deep navy recessed input */
-  --border-subtle: rgba(56, 189, 248, 0.18); /* Light blue accent border */
-  --border-focus: #38bdf8;            /* Vibrant light blue glow on focus */
-  --text-primary: #f0f9ff;            /* Crisp soft ice-white */
-  --text-secondary: #bae6fd;          /* Comfortable light sky blue */
-  --text-muted: #7dd3fc;              /* Friendly light blue metadata */
-  --nav-bg: rgba(7, 19, 38, 0.92);   /* Dark blue glass navbar */
-  --nav-border: rgba(56, 189, 248, 0.16);
-  --table-head-bg: rgba(56, 189, 248, 0.08);
-  --table-row-hover: rgba(56, 189, 248, 0.07);
-  --ticker-item-bg: rgba(12, 33, 64, 0.90);
-  --ticker-item-border: rgba(56, 189, 248, 0.22);
+  /* User Exact Primary Colors */
+  --c-primary-royal: #0054A9;
+  --c-primary-cobalt: #2C5697;
+  --c-primary-ice: #8BB6E2;
+
+  /* User Exact Secondary Colors */
+  --c-secondary-slate: #9FA1A2;
+  --c-secondary-silver: #D9D8D6;
+
+  /* Light Primary Tint Background & Surfaces (High Sun Contrast for Big Screens) */
+  --bg-page: #edf5fc;                 /* Soft airy ice-blue primary light background */
+  --bg-surface: #ffffff;              /* Crisp solid white card surface */
+  --bg-card: rgba(255, 255, 255, 0.98); /* Solid high-contrast white card */
+  --bg-card-solid: #ffffff;
+  --bg-input: #ffffff;                /* Crisp white input */
+  --border-subtle: rgba(44, 86, 151, 0.22); /* Clean border */
+  --border-focus: #0054A9;            /* Vibrant royal blue focus */
+  --text-primary: #002855;            /* Deepest royal navy (Max contrast in sunlight) */
+  --text-secondary: #1e293b;          /* Dark readable slate */
+  --text-muted: #475569;              /* Sharp slate metadata */
+  --nav-bg: rgba(255, 255, 255, 0.96); /* High-contrast white nav */
+  --nav-border: rgba(139, 182, 226, 0.5);
+  --table-head-bg: #0054A9;           /* Royal blue table head for immediate recognition */
+  --table-row-hover: #f0f7ff;
+  --ticker-item-bg: #ffffff;
+  --ticker-item-border: rgba(139, 182, 226, 0.6);
   
-  /* Accents & Light Blue Highlights */
-  --accent-blue-light: #38bdf8;
-  --accent-blue-glow: rgba(56, 189, 248, 0.30);
-  --accent-gold: #f59e0b;
-  --accent-gold-glow: rgba(245, 158, 11, 0.25);
-  --accent-silver: #cbd5e1;
-  --accent-silver-glow: rgba(203, 213, 225, 0.16);
-  --accent-bronze: #ea580c;
-  --accent-bronze-glow: rgba(234, 88, 12, 0.2);
-  --accent-emerald: #10b981;
+  /* Accent Tokens */
+  --accent-royal: #0054A9;
+  --accent-cobalt: #2C5697;
+  --accent-ice: #8BB6E2;
+  --accent-glow: rgba(0, 84, 169, 0.15);
+  --accent-silver: #D9D8D6;
+  --accent-slate: #9FA1A2;
 }
 
 body {
-  font-family: var(--font-sans);
+  font-family: var(--font-primary);
   background-color: var(--bg-page) !important;
-  color: var(--text-primary);
+  color: var(--text-secondary);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.font-primary {
+  font-family: var(--font-primary) !important;
+}
+
+.font-secondary {
+  font-family: var(--font-secondary) !important;
 }
 
 /* Theme Semantic Color Helpers */
@@ -60,6 +97,9 @@ body {
 .theme-text-muted {
   color: var(--text-muted) !important;
 }
+.theme-text-accent {
+  color: var(--c-primary-royal) !important;
+}
 .theme-border {
   border-color: var(--border-subtle) !important;
 }
@@ -71,70 +111,208 @@ body {
 /* Tabular figures for numbers */
 .tabular-nums {
   font-variant-numeric: tabular-nums;
-  font-family: var(--font-mono);
+  font-family: var(--font-primary);
 }
 
-/* Glassmorphic Surfaces */
+/* Surfaces */
 .glass-panel {
   background: var(--bg-card);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   border: 1px solid var(--border-subtle);
+  box-shadow: 0 4px 20px -2px rgba(0, 84, 169, 0.06);
   transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Top Navbar Glass */
+/* Top Navbar */
 .glass-nav {
   background: var(--nav-bg);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   border-bottom: 1px solid var(--nav-border);
+  box-shadow: 0 2px 10px rgba(0, 40, 85, 0.05);
 }
 
-/* Modern Podium Cards */
+/* Modern Podium Cards - Harmonized Metallic Prestige (Gold / Silver / Bronze) on Stadium Light */
 .podium-card {
   position: relative;
-  border-radius: 1.25rem;
+  border-radius: 1.5rem;
   overflow: hidden;
-  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease;
+  transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.32s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.28s ease;
+  background: #ffffff;
+  box-shadow: 0 8px 26px -6px rgba(0, 40, 85, 0.08), 0 2px 6px -1px rgba(0, 40, 85, 0.03);
+}
+
+.podium-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--podium-bar-height, 4px);
+  background: var(--podium-top-bar, #0054A9);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.podium-card::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 16%;
+  right: 16%;
+  height: 3px;
+  border-radius: 9999px 9999px 0 0;
+  background: var(--podium-bottom-bar, transparent);
+  opacity: 0.7;
+  pointer-events: none;
+  transition: left 0.3s ease, right 0.3s ease, opacity 0.3s ease;
 }
 
 .podium-card:hover {
-  transform: translateY(-4px);
+  transform: translateY(-6px);
 }
 
-/* Gold - National Champion */
+.podium-card:hover::after {
+  left: 8%;
+  right: 8%;
+  opacity: 1;
+}
+
+/* 1st Place - Refined Championship Gold (Warm Champagne Metallic harmonized with Navy & Ice) */
 .podium-gold {
-  background: radial-gradient(circle at 50% -20%, rgba(245, 158, 11, 0.18) 0%, var(--bg-surface) 75%);
-  border: 1.5px solid rgba(245, 158, 11, 0.45);
-  box-shadow: 0 0 50px -10px var(--accent-gold-glow), 0 20px 25px -5px rgba(0, 0, 0, 0.25);
+  --podium-bar-height: 5px;
+  --podium-top-bar: linear-gradient(90deg, #b8860b 0%, #f1d37a 50%, #c69214 100%);
+  --podium-bottom-bar: linear-gradient(90deg, #c69214, #f1d37a, #b8860b);
+  background: radial-gradient(ellipse 90% 44% at 50% 0%, rgba(230, 184, 58, 0.16) 0%, rgba(255, 250, 232, 0.52) 44%, #ffffff 78%);
+  border: 1.5px solid rgba(212, 165, 38, 0.58);
+  box-shadow: 0 14px 34px -8px rgba(184, 134, 11, 0.18), 0 6px 18px -6px rgba(0, 40, 85, 0.08);
 }
 
 .podium-gold:hover {
-  border-color: rgba(245, 158, 11, 0.75);
-  box-shadow: 0 0 60px -8px rgba(245, 158, 11, 0.35), 0 25px 30px -5px rgba(0, 0, 0, 0.35);
+  border-color: #c69214;
+  box-shadow: 0 22px 44px -8px rgba(184, 134, 11, 0.26), 0 8px 20px -6px rgba(0, 40, 85, 0.1);
 }
 
-/* Silver - Second Place */
+/* 2nd Place - Refined Sterling Silver (Cool Luminous Platinum harmonized with Slate & Sky) */
 .podium-silver {
-  background: radial-gradient(circle at 50% -20%, rgba(148, 163, 184, 0.14) 0%, var(--bg-surface) 75%);
-  border: 1px solid rgba(148, 163, 184, 0.3);
-  box-shadow: 0 0 35px -10px var(--accent-silver-glow), 0 10px 20px -5px rgba(0, 0, 0, 0.2);
+  --podium-bar-height: 4px;
+  --podium-top-bar: linear-gradient(90deg, #64748b 0%, #dbe4ee 50%, #8d9eb2 100%);
+  --podium-bottom-bar: linear-gradient(90deg, #7c8ea3, #d5dfe9, #64748b);
+  background: radial-gradient(ellipse 90% 44% at 50% 0%, rgba(148, 163, 184, 0.2) 0%, rgba(241, 245, 249, 0.62) 44%, #ffffff 78%);
+  border: 1.5px solid rgba(148, 163, 184, 0.62);
+  box-shadow: 0 10px 28px -6px rgba(71, 85, 105, 0.14), 0 4px 12px -4px rgba(0, 40, 85, 0.05);
 }
 
 .podium-silver:hover {
-  border-color: rgba(148, 163, 184, 0.55);
+  border-color: #64748b;
+  box-shadow: 0 18px 36px -6px rgba(71, 85, 105, 0.22), 0 6px 16px -4px rgba(0, 40, 85, 0.08);
 }
 
-/* Bronze - Third Place */
+/* 3rd Place - Refined Burnished Bronze (Soft Copper Metallic harmonized with Navy & White) */
 .podium-bronze {
-  background: radial-gradient(circle at 50% -20%, rgba(234, 88, 12, 0.14) 0%, var(--bg-surface) 75%);
-  border: 1px solid rgba(234, 88, 12, 0.35);
-  box-shadow: 0 0 35px -10px var(--accent-bronze-glow), 0 10px 20px -5px rgba(0, 0, 0, 0.2);
+  --podium-bar-height: 4px;
+  --podium-top-bar: linear-gradient(90deg, #945124 0%, #e4ab7a 50%, #b56c38 100%);
+  --podium-bottom-bar: linear-gradient(90deg, #a55d2c, #e2aa7a, #8f4d22);
+  background: radial-gradient(ellipse 90% 44% at 50% 0%, rgba(196, 127, 74, 0.14) 0%, rgba(253, 246, 240, 0.56) 44%, #ffffff 78%);
+  border: 1.5px solid rgba(194, 125, 72, 0.48);
+  box-shadow: 0 10px 28px -6px rgba(154, 85, 40, 0.12), 0 4px 12px -4px rgba(0, 40, 85, 0.05);
 }
 
 .podium-bronze:hover {
-  border-color: rgba(234, 88, 12, 0.6);
+  border-color: #a85e2c;
+  box-shadow: 0 18px 36px -6px rgba(154, 85, 40, 0.2), 0 6px 16px -4px rgba(0, 40, 85, 0.08);
+}
+
+/* Metallic Badges & Medallions */
+.medal-badge-gold {
+  background: linear-gradient(135deg, #b38108 0%, #dba827 52%, #a87606 100%);
+  color: #ffffff;
+  box-shadow: 0 4px 12px -2px rgba(184, 134, 11, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.38);
+}
+
+.medal-badge-silver {
+  background: linear-gradient(135deg, #526173 0%, #8a9aaf 52%, #5c6c7e 100%);
+  color: #ffffff;
+  box-shadow: 0 4px 12px -2px rgba(82, 97, 115, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.38);
+}
+
+.medal-badge-bronze {
+  background: linear-gradient(135deg, #8b4b20 0%, #c47a44 52%, #945225 100%);
+  color: #ffffff;
+  box-shadow: 0 4px 12px -2px rgba(148, 82, 37, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.32);
+}
+
+/* Metallic Avatar Halos */
+.podium-avatar-gold {
+  background: linear-gradient(135deg, #f3d882 0%, #c69214 55%, #e8c35c 100%);
+  box-shadow: 0 6px 18px -4px rgba(198, 146, 20, 0.34);
+}
+
+.podium-avatar-silver {
+  background: linear-gradient(135deg, #e2e8f0 0%, #7d8fa3 55%, #cbd5e1 100%);
+  box-shadow: 0 6px 16px -4px rgba(100, 116, 139, 0.28);
+}
+
+.podium-avatar-bronze {
+  background: linear-gradient(135deg, #eab98f 0%, #a55d2c 55%, #d69864 100%);
+  box-shadow: 0 6px 16px -4px rgba(165, 93, 44, 0.26);
+}
+
+/* Podium Score Recesses */
+.podium-score-gold {
+  background: linear-gradient(180deg, #fffdf5 0%, #fdf5dc 100%);
+  border: 1px solid rgba(217, 167, 38, 0.38);
+}
+
+.podium-score-silver {
+  background: linear-gradient(180deg, #f8fafc 0%, #edf2f7 100%);
+  border: 1px solid rgba(148, 163, 184, 0.45);
+}
+
+.podium-score-bronze {
+  background: linear-gradient(180deg, #fdf9f5 0%, #f8ede3 100%);
+  border: 1px solid rgba(196, 127, 74, 0.35);
+}
+
+/* Podium Action Buttons (Airy default matching page, rich metallic fill on hover) */
+.podium-btn-gold {
+  background: #fef8e4;
+  color: #7d5705;
+  border: 1px solid rgba(212, 165, 38, 0.55);
+}
+
+.podium-gold:hover .podium-btn-gold {
+  background: linear-gradient(135deg, #b38108 0%, #d4a017 100%);
+  color: #ffffff;
+  border-color: #b38108;
+  box-shadow: 0 6px 16px -4px rgba(184, 134, 11, 0.4);
+}
+
+.podium-btn-silver {
+  background: #f1f5f9;
+  color: #334155;
+  border: 1px solid rgba(148, 163, 184, 0.58);
+}
+
+.podium-silver:hover .podium-btn-silver {
+  background: linear-gradient(135deg, #526173 0%, #748599 100%);
+  color: #ffffff;
+  border-color: #526173;
+  box-shadow: 0 6px 16px -4px rgba(82, 97, 115, 0.35);
+}
+
+.podium-btn-bronze {
+  background: #fcf4ec;
+  color: #7c421c;
+  border: 1px solid rgba(196, 127, 74, 0.48);
+}
+
+.podium-bronze:hover .podium-btn-bronze {
+  background: linear-gradient(135deg, #8f4d22 0%, #b86c37 100%);
+  color: #ffffff;
+  border-color: #8f4d22;
+  box-shadow: 0 6px 16px -4px rgba(143, 77, 34, 0.35);
 }
 
 /* --- CONTINUOUS LIVE TICKER SCROLLING BAR --- */
@@ -151,9 +329,10 @@ body {
   position: relative;
   overflow: hidden;
   border-radius: 1rem;
-  background: var(--bg-card);
-  border: 1px solid var(--border-subtle);
+  background: #ffffff;
+  border: 1px solid rgba(139, 182, 226, 0.6);
   padding: 0.625rem 0.75rem;
+  box-shadow: 0 2px 12px -2px rgba(0, 84, 169, 0.06);
 }
 
 .ticker-track {
@@ -173,89 +352,96 @@ body {
   gap: 0.75rem;
   padding: 0.5rem 0.875rem;
   border-radius: 0.75rem;
-  background: var(--ticker-item-bg);
-  border: 1px solid var(--ticker-item-border);
+  background: #edf5fc;
+  border: 1px solid rgba(139, 182, 226, 0.7);
   cursor: pointer;
-  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
   flex-shrink: 0;
   user-select: none;
 }
 
 .ticker-item:hover {
   transform: translateY(-2px);
-  border-color: #38bdf8;
-  box-shadow: 0 4px 14px rgba(56, 189, 248, 0.25);
+  border-color: #0054A9;
+  background: #ffffff;
+  box-shadow: 0 4px 14px rgba(0, 84, 169, 0.12);
 }
 
 /* Modern Filter Chip */
 .filter-chip {
   transition: all 0.18s ease;
-  border: 1px solid var(--border-subtle);
-  background: var(--bg-surface);
-  color: var(--text-secondary);
+  border: 1px solid rgba(44, 86, 151, 0.3);
+  background: #ffffff;
+  color: #002855;
+  font-family: var(--font-secondary);
+  font-weight: 600;
 }
 
 .filter-chip:hover {
-  border-color: #38bdf8;
-  color: #ffffff;
-  box-shadow: 0 0 12px rgba(56, 189, 248, 0.2);
+  border-color: #0054A9;
+  color: #0054A9;
+  background: #edf5fc;
+  box-shadow: 0 0 12px rgba(0, 84, 169, 0.12);
 }
 
 .filter-chip.active {
-  background: #0284c7;
-  border-color: #38bdf8;
+  background: #0054A9;
+  border-color: #0054A9;
   color: #ffffff;
-  box-shadow: 0 0 18px rgba(56, 189, 248, 0.35);
+  box-shadow: 0 4px 14px rgba(0, 84, 169, 0.25);
 }
 
 /* Table Rows & Headers */
 .modern-table-row {
   transition: background-color 0.15s ease;
+  background-color: #ffffff;
 }
 
 .modern-table-row:hover {
-  background-color: var(--table-row-hover);
+  background-color: #f0f7ff;
 }
 
 th.sortable {
   cursor: pointer;
   user-select: none;
-  transition: color 0.15s ease;
+  transition: opacity 0.15s ease;
 }
 
 th.sortable:hover {
-  color: #38bdf8;
+  opacity: 0.85;
 }
 
-/* Friendly Dark Input and Button Styling */
+/* Friendly Light Input and Button Styling */
 input, select {
-  background-color: var(--bg-input) !important;
-  color: #ffffff !important;
-  border-color: rgba(56, 189, 248, 0.2) !important;
+  background-color: #ffffff !important;
+  color: #002855 !important;
+  border: 1px solid #cbd5e1 !important;
+  font-family: var(--font-primary);
 }
 
 input:focus, select:focus {
-  border-color: #38bdf8 !important;
-  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.25) !important;
+  border-color: #0054A9 !important;
+  box-shadow: 0 0 0 3px rgba(0, 84, 169, 0.18) !important;
 }
 
 input::placeholder {
-  color: #64748b !important;
+  color: #94a3b8 !important;
 }
 
 /* Modal translucent backdrop */
 #breakdown-modal {
-  background-color: rgba(7, 19, 38, 0.85) !important;
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  background-color: rgba(0, 40, 85, 0.45) !important;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
 }
 
 /* Toast notifications */
 #toast-container > div {
-  background-color: #0c2140 !important;
-  color: #f0f9ff !important;
-  border-color: rgba(56, 189, 248, 0.35) !important;
-  box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.7) !important;
+  background-color: #ffffff !important;
+  color: #002855 !important;
+  border: 1.5px solid #0054A9 !important;
+  box-shadow: 0 10px 30px -5px rgba(0, 84, 169, 0.2) !important;
+  font-family: var(--font-primary);
 }
 
 /* Modal Animation */
@@ -276,8 +462,8 @@ input::placeholder {
 
 /* Minimal Modern Scrollbars */
 ::-webkit-scrollbar {
-  width: 5px;
-  height: 5px;
+  width: 6px;
+  height: 6px;
 }
 
 ::-webkit-scrollbar-track {
@@ -285,14 +471,13 @@ input::placeholder {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.15);
+  background: rgba(0, 84, 169, 0.2);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.3);
+  background: rgba(0, 84, 169, 0.4);
 }
-
 
 /* Print Overrides */
 @media print {

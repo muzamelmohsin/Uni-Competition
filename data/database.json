@@ -1,5 +1,209 @@
 {
-  "universities": [],
-  "competitions": [],
-  "university_scores": []
+  "universities": [
+    {
+      "id": "uni-bcc66a1e",
+      "name": "German University of Technology in Oman",
+      "shortName": "GUTECH",
+      "arabicName": "",
+      "city": "muscat",
+      "logoUrl": "/static/logos/logo-86d02dbd7d854cc1.png",
+      "totalPoints": 0.0,
+      "rank": 1
+    },
+    {
+      "id": "uni-c3e8e41a",
+      "name": "Sultan Qaboos University",
+      "shortName": "SQU",
+      "arabicName": "",
+      "city": "muscat",
+      "logoUrl": "/static/logos/logo-c91fcdacc89016ad.png",
+      "totalPoints": 0.0,
+      "rank": 1
+    },
+    {
+      "id": "uni-88c07009",
+      "name": "National University of Science and technology",
+      "shortName": "NU",
+      "arabicName": "",
+      "city": "muscat",
+      "logoUrl": "/static/logos/logo-8995debe3574253a.png",
+      "totalPoints": 0.0,
+      "rank": 1
+    },
+    {
+      "id": "uni-52c22ec1",
+      "name": "Gulf College",
+      "shortName": "GC",
+      "arabicName": "",
+      "city": "muscat",
+      "logoUrl": "/static/logos/logo-6d0c28843ddbadaa.jpg",
+      "totalPoints": 0.0,
+      "rank": 1
+    },
+    {
+      "id": "uni-d2ec45a4",
+      "name": "University of Nizwa",
+      "shortName": "UON",
+      "arabicName": "",
+      "city": "Nizwa",
+      "logoUrl": "/static/logos/logo-ca96783fb435a2ca.jpg",
+      "totalPoints": 0.0,
+      "rank": 1
+    },
+    {
+      "id": "uni-7b607582",
+      "name": "University of Technology and Applied Sciences",
+      "shortName": "UTAS-IBRA",
+      "arabicName": "",
+      "city": "Ibra",
+      "logoUrl": "/static/logos/logo-c0adf00b105d108d.png",
+      "totalPoints": 0.0,
+      "rank": 1
+    },
+    {
+      "id": "uni-32352d29",
+      "name": "University of Technology and Applied Sciences",
+      "shortName": "UTAS-MUSCAT",
+      "arabicName": "",
+      "city": "muscat",
+      "logoUrl": "/static/logos/logo-5498c706fcd78b5d.png",
+      "totalPoints": 0.0,
+      "rank": 1
+    },
+    {
+      "id": "uni-466ae6d9",
+      "name": "Scientific College of Design",
+      "shortName": "SCD",
+      "arabicName": "",
+      "city": "muscat",
+      "logoUrl": "/static/logos/logo-d5ddde071cbf3d4d.png",
+      "totalPoints": 0.0,
+      "rank": 1
+    },
+    {
+      "id": "uni-6e825e89",
+      "name": "Oman College of Health Sciences",
+      "shortName": "OCHS",
+      "arabicName": "",
+      "city": "muscat",
+      "logoUrl": "/static/logos/logo-d93c7898136781cc.jpg",
+      "totalPoints": 0.0,
+      "rank": 1
+    },
+    {
+      "id": "uni-e2f38080",
+      "name": "University of Buraimi",
+      "shortName": "UOB",
+      "arabicName": "",
+      "city": "Buraimi",
+      "logoUrl": "/static/logos/logo-6869527c345cd6d8.jpg",
+      "totalPoints": 0.0,
+      "rank": 1
+    },
+    {
+      "id": "uni-05caaf2e",
+      "name": "University of Technology and Applied Sciences",
+      "shortName": "UTAS-NIZWA",
+      "arabicName": "",
+      "city": "Nizwa",
+      "logoUrl": "/static/logos/logo-17c9c8b48ef0b71f.png",
+      "totalPoints": 0.0,
+      "rank": 1
+    },
+    {
+      "id": "uni-136f8580",
+      "name": "Mazoon College",
+      "shortName": "MC",
+      "arabicName": "",
+      "city": "muscat",
+      "logoUrl": "/static/logos/logo-7540b843fb495324.png",
+      "totalPoints": 0.0,
+      "rank": 1
+    },
+    {
+      "id": "uni-425672b4",
+      "name": "Global College of Engineering and Technology",
+      "shortName": "GCET",
+      "arabicName": "",
+      "city": "muscat",
+      "logoUrl": "/static/logos/logo-d1516c6e6024f45e.jpg",
+      "totalPoints": 0.0,
+      "rank": 1
+    }
+  ],
+  "competitions": [
+    {
+      "id": "comp-8dbd5ff2",
+      "title": "Debate",
+      "arabicTitle": "",
+      "category": "General",
+      "weight": 1.0
+    },
+    {
+      "id": "comp-c75969b4",
+      "title": "Jeopardy",
+      "arabicTitle": "",
+      "category": "General",
+      "weight": 1.0
+    },
+    {
+      "id": "comp-abe221e8",
+      "title": "Spelling bee",
+      "arabicTitle": "",
+      "category": "General",
+      "weight": 1.0
+    },
+    {
+      "id": "comp-8067b379",
+      "title": "Math Quiz",
+      "arabicTitle": "",
+      "category": "General",
+      "weight": 1.0
+    },
+    {
+      "id": "comp-45681e8b",
+      "title": "Treasure Hunt",
+      "arabicTitle": "",
+      "category": "General",
+      "weight": 1.0
+    },
+    {
+      "id": "comp-8b0cf32c",
+      "title": "Human vs AI Registration",
+      "arabicTitle": "",
+      "category": "General",
+      "weight": 1.0
+    },
+    {
+      "id": "comp-3b0d57b6",
+      "title": "Creative AI Prompting Marathon",
+      "arabicTitle": "",
+      "category": "General",
+      "weight": 1.0
+    }
+  ],
+  "university_scores": [],
+  "sponsors": [
+    {
+      "id": "sponsor-88fd57c4",
+      "name": "Gubridge Society Club",
+      "tier": "Success Partner",
+      "logoUrl": "/static/logos/logo-eaf230c17b86c85d.jpg"
+    },
+    {
+      "id": "sponsor-c6627249",
+      "name": "Integrated Logistics Services",
+      "tier": "Sponser",
+      "logoUrl": "/static/logos/logo-8c4f8398589d37eb.jpg"
+    },
+    {
+      "id": "sponsor-f37724b8",
+      "name": "Al Madina Logistics Services",
+      "tier": "Sponser",
+      "logoUrl": "/static/logos/logo-cf11e201a34a5626.jpg"
+    }
+  ],
+  "site": {
+    "logoUrl": "/static/logos/logo-a39e50f11a82025c.png"
+  }
 }

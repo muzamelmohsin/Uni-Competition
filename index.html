@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Inter-University Championship Leaderboard</title>
+  <title>GUfest 2026 - Live Scoreboard</title>
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -11,45 +11,59 @@
       darkMode: 'class',
       theme: {
         extend: {
+          fontFamily: {
+            sans: ['"Helvetica Neue"', 'Helvetica', '-apple-system', 'Arial', 'sans-serif'],
+            primary: ['"Helvetica Neue"', 'Helvetica', '-apple-system', 'Arial', 'sans-serif'],
+            secondary: ['"Myriad Pro"', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', 'sans-serif']
+          },
           colors: {
-            brand: {
-              50: '#f0f9ff',
-              100: '#e0f2fe',
-              500: '#0284c7',
-              600: '#0369a1',
-              700: '#075985',
+            primary: {
+              DEFAULT: '#0054A9',
+              royal: '#0054A9',
+              cobalt: '#2C5697',
+              ice: '#8BB6E2'
             },
-            ocean: {
-              950: '#071326',
-              900: '#0c2140',
-              850: '#0f2b54',
-              800: '#153a6f',
-              700: '#1e4f94'
+            secondary: {
+              DEFAULT: '#9FA1A2',
+              slate: '#9FA1A2',
+              silver: '#D9D8D6'
+            },
+            gufest: {
+              bg: '#edf5fc',
+              surface: '#ffffff',
+              input: '#ffffff',
+              border: '#8BB6E2',
+              accent: '#0054A9',
+              dark: '#002855'
             }
           }
         }
       }
     }
   </script>
-  <link rel="stylesheet" href="/static/style.css" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css?v=2" />
 </head>
-<body class="bg-[#071326] text-sky-100 min-h-screen flex flex-col antialiased selection:bg-sky-500 selection:text-white">
+<body class="bg-[#edf5fc] text-[#1e293b] min-h-screen flex flex-col antialiased selection:bg-[#0054A9] selection:text-white font-primary">
 
-  <!-- NAVBAR (No top logo) -->
-  <header class="bg-[#071326]/90 backdrop-blur-md border-b border-sky-500/15 sticky top-0 z-30 shadow-lg shadow-black/20">
+  <!-- NAVBAR (Crisp High-Contrast White) -->
+  <header class="bg-white/95 backdrop-blur-md border-b border-[#8BB6E2]/50 sticky top-0 z-30 shadow-sm shadow-[#0054A9]/5">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-      <!-- Title -->
-      <div>
-        <h1 class="font-extrabold text-lg text-white leading-tight">University Leaderboard</h1>
-        <p class="text-xs text-sky-300/70 font-medium">Competition Standings</p>
+      <!-- Brand Logo & Title -->
+      <div class="flex items-center gap-3 min-w-0">
+        <div id="navbar-logo-container" class="flex-shrink-0 flex items-center justify-center">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#0054A9] to-[#002855] text-white font-black text-sm flex items-center justify-center shadow-sm border border-[#8BB6E2]/60 font-primary">
+            GU
+          </div>
+        </div>
+        <div class="min-w-0">
+          <h1 class="font-extrabold text-base sm:text-lg text-[#002855] leading-tight font-primary tracking-tight truncate">GUFEST 2026 LIVE</h1>
+          <p class="text-[11px] sm:text-xs text-[#2C5697] font-semibold font-secondary truncate">Real-time Competition rankings.</p>
+        </div>
       </div>
 
       <!-- Public Refresh Action -->
       <div class="flex items-center space-x-2">
-        <button id="btn-refresh" title="Refresh scores" class="p-2 rounded-xl text-sky-300 hover:text-white hover:bg-sky-500/15 border border-sky-500/20 transition">
+        <button id="btn-refresh" title="Refresh scores" class="p-2 rounded-xl text-[#0054A9] hover:text-white hover:bg-[#0054A9] bg-white border border-[#8BB6E2] shadow-sm transition">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
           </svg>
@@ -61,15 +75,27 @@
   <!-- MAIN WRAPPER -->
   <main class="flex-grow max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 space-y-10">
 
-    <!-- HERO INTRO -->
+    <!-- HERO INTRO (Deep High-Visibility Sunlight Contrast) -->
     <div class="text-center max-w-2xl mx-auto space-y-2">
-      <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
-        Inter-University Rankings
+      <h2 class="text-3xl sm:text-4xl font-extrabold text-[#002855] tracking-tight font-primary">
+        GUfest 2026
       </h2>
-      <p class="text-sm sm:text-base text-sky-200/70">
-        Live rankings and cumulative points. Click on any university to see the detailed breakdown by event.
-      </p>
+      <p class="text-base sm:text-lg font-extrabold text-[#0054A9] font-primary">Welcome to the Arena</p>
     </div>
+
+    <!-- OUR PARTNERS & SPONSORS -->
+    <section class="bg-white/95 rounded-2xl border border-[#8BB6E2]/60 shadow-sm px-5 py-5 space-y-4">
+      <div class="flex items-center justify-center gap-3">
+        <span class="h-px flex-1 max-w-[72px] bg-gradient-to-r from-transparent to-[#8BB6E2]"></span>
+        <h3 class="text-xs sm:text-sm font-extrabold uppercase tracking-widest text-[#002855] font-primary">
+          Our Partners &amp; Sponsors
+        </h3>
+        <span class="h-px flex-1 max-w-[72px] bg-gradient-to-l from-transparent to-[#8BB6E2]"></span>
+      </div>
+      <div id="sponsors-section" class="flex flex-wrap items-center justify-center gap-4 sm:gap-6">
+        <!-- Rendered via JS -->
+      </div>
+    </section>
 
     <!-- LIVE TICKER WRAPPER -->
     <div class="ticker-wrapper">
@@ -79,80 +105,79 @@
     <!-- TOP 3 PODIUM -->
     <section class="space-y-4">
       <div class="flex items-center justify-between">
-        <h3 class="text-base font-bold text-white flex items-center gap-1.5">
+        <h3 class="text-base font-extrabold text-[#002855] flex items-center gap-1.5 font-primary">
           <span>🥇</span> Top 3 Leaders
         </h3>
-        <span class="text-xs font-medium text-sky-300 bg-[#0c2140] px-3 py-1 rounded-full border border-sky-500/20 shadow-sm flex items-center gap-1.5">
-          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span class="text-xs font-bold text-[#0054A9] bg-white px-3 py-1 rounded-full border border-[#8BB6E2] shadow-sm flex items-center gap-1.5 font-secondary">
+          <span class="w-2 h-2 rounded-full bg-[#0054A9] animate-pulse"></span>
           Updated Live
         </span>
       </div>
 
       <!-- Dynamic Podium Cards -->
-      <div id="podium-section" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div id="podium-section" class="grid grid-cols-1 md:grid-cols-3 gap-5 md:gap-6 items-end pt-2 md:pt-4">
         <!-- Rendered via JS -->
       </div>
     </section>
 
-    <!-- FULL LEADERBOARD TABLE (No horizontal scrolling, No menu bar) -->
+    <!-- FULL LEADERBOARD TABLE -->
     <section class="space-y-4">
       <!-- Title, Badge, Export & Search Bar -->
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div class="flex items-center gap-3">
-          <h3 class="text-lg font-bold text-white flex items-center gap-2">
+          <h3 class="text-lg font-extrabold text-[#002855] flex items-center gap-2 font-primary">
             <span>📊</span> All Participating Universities
           </h3>
-          <span id="uni-count-badge" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-sky-500/15 text-sky-300 border border-sky-500/25">
+          <span id="uni-count-badge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#0054A9]/10 text-[#0054A9] border border-[#0054A9]/30 font-secondary">
             8 Institutions
           </span>
         </div>
 
         <div class="flex items-center gap-2">
-          <button id="btn-export-csv" title="Export Standings as CSV" class="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-xl bg-[#0c2140] hover:bg-sky-500/20 border border-sky-500/25 text-sky-200 hover:text-white transition shadow-sm">
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <button id="btn-export-csv" title="Export Standings as CSV" class="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-bold rounded-xl bg-white hover:bg-[#0054A9] border border-[#2C5697] text-[#0054A9] hover:text-white transition shadow-sm font-secondary">
+            <svg class="w-3.5 h-3.5 text-current" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
             </svg>
             <span>Export CSV</span>
           </button>
           <div class="relative w-full sm:w-64">
-            <input type="text" id="leaderboard-search" placeholder="Search institution (Press '/')..." class="w-full pl-9 pr-8 py-2 text-xs rounded-xl bg-[#091930] border border-sky-500/20 text-white placeholder-sky-400/40 focus:outline-none focus:ring-2 focus:ring-sky-400/30 focus:border-sky-400 shadow-sm transition" />
-            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-sky-400/50">
+            <input type="text" id="leaderboard-search" placeholder="Search institution (Press '/')..." class="w-full pl-9 pr-8 py-2 text-xs rounded-xl bg-white border border-[#8BB6E2] text-[#002855] placeholder-[#64748b] focus:outline-none focus:ring-2 focus:ring-[#0054A9]/20 focus:border-[#0054A9] shadow-sm transition font-primary font-medium" />
+            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-[#0054A9]/70">
               <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
               </svg>
             </div>
-            <button id="clear-search-btn" class="hidden absolute inset-y-0 right-0 pr-3 flex items-center text-sky-400/50 hover:text-sky-200 transition">✕</button>
+            <button id="clear-search-btn" class="hidden absolute inset-y-0 right-0 pr-3 flex items-center text-[#64748b] hover:text-[#002855] transition">✕</button>
           </div>
         </div>
       </div>
 
-      <!-- Clean Leaderboard Table (No Horizontal Scrolling) -->
-      <div class="bg-[#0c2140]/90 backdrop-blur-md rounded-2xl border border-sky-500/20 shadow-xl overflow-hidden w-full">
+      <!-- Clean Leaderboard Table (Sharp Royal Blue Header, High Visibility White Body) -->
+      <div class="bg-white rounded-2xl border border-[#8BB6E2]/70 shadow-lg overflow-hidden w-full">
         <table class="w-full text-left border-collapse text-sm">
           <thead>
-            <tr class="bg-[#091930]/90 text-sky-200 text-xs font-bold uppercase tracking-wider border-b border-sky-500/20">
+            <tr class="bg-[#0054A9] text-white text-xs font-bold uppercase tracking-wider border-b border-[#003e7e] font-secondary">
               <th onclick="sortTableBy('rank')" class="py-3 px-3 text-center w-14 sortable">Rank <span id="sort-icon-rank">⇅</span></th>
               <th onclick="sortTableBy('name')" class="py-3 px-4 sortable">University <span id="sort-icon-name">⇅</span></th>
               <th onclick="sortTableBy('events')" class="py-3 px-3 text-center w-28 sortable">Events <span id="sort-icon-events">⇅</span></th>
-              <th onclick="sortTableBy('avgScore')" class="py-3 px-3 text-right w-24 sortable">Avg <span id="sort-icon-avgScore">⇅</span></th>
               <th onclick="sortTableBy('points')" class="py-3 px-4 text-right w-36 sortable">Total Points <span id="sort-icon-points">⇅</span></th>
               <th class="py-3 px-3 text-center w-24">Details</th>
             </tr>
           </thead>
-          <tbody id="leaderboard-tbody" class="divide-y divide-sky-500/10">
+          <tbody id="leaderboard-tbody" class="divide-y divide-[#e2e8f0] font-primary">
             <!-- Rendered via JS -->
           </tbody>
         </table>
-        <div id="leaderboard-empty" class="hidden text-center py-12 text-xs text-sky-300/50 space-y-2">
+        <div id="leaderboard-empty" class="hidden text-center py-12 text-xs text-[#475569] space-y-2 font-secondary">
           <p>No universities match your search criteria.</p>
-          <button onclick="document.getElementById('leaderboard-search').value=''; state.searchQuery=''; renderLeaderboard();" class="text-xs text-sky-400 hover:text-white underline">Reset Search</button>
+          <button onclick="document.getElementById('leaderboard-search').value=''; state.searchQuery=''; renderLeaderboard();" class="text-xs text-[#0054A9] font-bold hover:underline font-primary">Reset Search</button>
         </div>
       </div>
     </section>
 
-    <!-- BOTTOM ADMIN ACCESS (Small, Discrete, Minimal) -->
-    <div class="pt-6 border-t border-sky-500/10 flex justify-center">
-      <button id="toggle-admin-btn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-sky-950/40 hover:bg-sky-500/15 text-sky-400/80 hover:text-white border border-sky-500/20 text-xs font-medium transition shadow-sm">
+    <!-- BOTTOM ADMIN ACCESS -->
+    <div class="pt-6 border-t border-[#8BB6E2]/40 flex justify-center">
+      <button id="toggle-admin-btn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white hover:bg-[#0054A9] text-[#0054A9] hover:text-white border border-[#8BB6E2] text-xs font-bold transition shadow-sm font-secondary">
         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
         </svg>
@@ -160,112 +185,158 @@
       </button>
     </div>
 
-    <!-- ADMIN DRAWER (Compact, Clean, Minimal Detail) -->
-    <section id="admin-container" class="hidden max-w-2xl mx-auto bg-[#0c2140] rounded-xl border border-sky-500/20 p-5 shadow-2xl space-y-4">
-      <div class="flex items-center justify-between pb-3 border-b border-sky-500/15">
+    <!-- ADMIN DRAWER -->
+    <section id="admin-container" class="hidden max-w-2xl mx-auto bg-white rounded-xl border border-[#8BB6E2] p-5 shadow-2xl space-y-4 text-[#1e293b]">
+      <div class="flex items-center justify-between pb-3 border-b border-[#e2e8f0]">
         <div class="flex items-center gap-2">
           <span class="text-xs">🔒</span>
-          <h3 class="text-xs font-bold uppercase tracking-wider text-white">Admin Management</h3>
-          <span id="admin-status-pill" class="px-2 py-0.5 rounded text-[10px] font-medium bg-sky-500/10 text-sky-400 border border-sky-500/20">Sign-In Required</span>
+          <h3 class="text-xs font-bold uppercase tracking-wider text-[#002855] font-primary">Admin Management</h3>
+          <span id="admin-status-pill" class="px-2 py-0.5 rounded text-[10px] font-bold bg-[#edf5fc] text-[#0054A9] border border-[#8BB6E2] font-secondary">Sign-In Required</span>
         </div>
-        <button id="admin-logout-btn" class="hidden text-xs text-rose-400 hover:text-rose-300 font-semibold px-2.5 py-1 rounded border border-rose-500/30 hover:bg-rose-500/10 transition">
+        <button id="admin-logout-btn" class="hidden text-xs text-rose-600 hover:text-rose-800 font-bold px-2.5 py-1 rounded border border-rose-300 hover:bg-rose-50 transition font-secondary">
           Log Out
         </button>
       </div>
 
-      <!-- Admin Login Form (Compact, No Demo Credentials Hint) -->
+      <!-- Admin Login Form -->
       <div id="admin-login-view" class="max-w-xs mx-auto py-2 space-y-3">
-        <form id="admin-login-form" class="space-y-3">
+        <form id="admin-login-form" class="space-y-3 font-primary">
           <div>
-            <label class="block text-xs font-medium text-sky-200 mb-1">Username</label>
-            <input type="text" id="admin-username" placeholder="Username" required class="w-full px-3 py-1.5 text-xs rounded-lg bg-[#091930] border border-sky-500/25 text-white placeholder-sky-400/40 focus:outline-none focus:border-sky-400 transition" />
+            <label class="block text-xs font-bold text-[#002855] mb-1 font-secondary">Username</label>
+            <input type="text" id="admin-username" placeholder="Username" required class="w-full px-3 py-1.5 text-xs rounded-lg bg-white border border-[#cbd5e1] text-[#002855] placeholder-[#94a3b8] focus:outline-none focus:border-[#0054A9] transition" />
           </div>
           <div>
-            <label class="block text-xs font-medium text-sky-200 mb-1">Password</label>
-            <input type="password" id="admin-password" placeholder="Password" required class="w-full px-3 py-1.5 text-xs rounded-lg bg-[#091930] border border-sky-500/25 text-white placeholder-sky-400/40 focus:outline-none focus:border-sky-400 transition" />
+            <label class="block text-xs font-bold text-[#002855] mb-1 font-secondary">Password</label>
+            <input type="password" id="admin-password" placeholder="Password" required class="w-full px-3 py-1.5 text-xs rounded-lg bg-white border border-[#cbd5e1] text-[#002855] placeholder-[#94a3b8] focus:outline-none focus:border-[#0054A9] transition" />
           </div>
-          <button type="submit" class="w-full py-2 rounded-lg bg-sky-600 hover:bg-sky-500 text-white font-semibold text-xs transition shadow-sm">
+          <button type="submit" class="w-full py-2 rounded-lg bg-[#0054A9] hover:bg-[#003e7e] text-white font-bold text-xs transition shadow-sm font-secondary">
             Sign In
           </button>
         </form>
       </div>
 
       <!-- Admin Content (Shown when logged in) -->
-      <div id="admin-authenticated-view" class="hidden space-y-4">
+      <div id="admin-authenticated-view" class="hidden space-y-4 font-primary">
         <!-- Tab Navigation -->
-        <div class="flex border-b border-sky-500/15 space-x-4 text-xs font-medium">
-          <button id="tab-btn-scores" onclick="switchAdminTab('scores')" class="pb-2 text-amber-400 border-b-2 border-amber-400 font-bold">
+        <div class="flex flex-wrap border-b border-[#e2e8f0] gap-x-4 gap-y-1 text-xs font-bold font-secondary">
+          <button id="tab-btn-scores" onclick="switchAdminTab('scores')" class="pb-2 text-[#0054A9] border-b-2 border-[#0054A9]">
             Record Scores
           </button>
-          <button id="tab-btn-unis" onclick="switchAdminTab('unis')" class="pb-2 text-sky-300/70 hover:text-white border-b-2 border-transparent">
+          <button id="tab-btn-unis" onclick="switchAdminTab('unis')" class="pb-2 text-[#64748b] hover:text-[#002855] border-b-2 border-transparent">
             Universities
           </button>
-          <button id="tab-btn-comps" onclick="switchAdminTab('comps')" class="pb-2 text-sky-300/70 hover:text-white border-b-2 border-transparent">
+          <button id="tab-btn-comps" onclick="switchAdminTab('comps')" class="pb-2 text-[#64748b] hover:text-[#002855] border-b-2 border-transparent">
             Competitions
+          </button>
+          <button id="tab-btn-sponsors" onclick="switchAdminTab('sponsors')" class="pb-2 text-[#64748b] hover:text-[#002855] border-b-2 border-transparent">
+            Partners &amp; Sponsors
+          </button>
+          <button id="tab-btn-branding" onclick="switchAdminTab('branding')" class="pb-2 text-[#64748b] hover:text-[#002855] border-b-2 border-transparent">
+            Menu Bar Logo
           </button>
         </div>
 
         <!-- TAB 1: RECORD SCORES -->
         <div id="tab-content-scores" class="space-y-4">
-          <form id="admin-score-form" class="grid grid-cols-1 sm:grid-cols-4 gap-2.5 items-end bg-[#091930]/80 p-3 rounded-lg border border-sky-500/20">
+          <div id="score-edit-banner" class="hidden flex items-center justify-between px-3 py-2 rounded-lg bg-[#0054A9]/10 border border-[#0054A9]/30 text-xs font-secondary">
+            <span id="score-edit-label" class="font-bold text-[#002855]">Editing score entry</span>
+            <button type="button" id="cancel-score-edit-btn" onclick="cancelScoreEdit()" class="text-xs font-bold text-[#0054A9] hover:text-[#002855] px-2 py-0.5 rounded hover:bg-white/70 transition">
+              Cancel Edit
+            </button>
+          </div>
+          <form id="admin-score-form" class="grid grid-cols-1 sm:grid-cols-4 gap-2.5 items-end bg-[#edf5fc] p-3 rounded-lg border border-[#8BB6E2]/50 transition-colors">
             <div>
-              <label class="block text-[11px] font-medium text-sky-300/80 mb-1">University</label>
-              <select id="score-uni-select" required class="w-full px-2 py-1.5 text-xs rounded bg-[#071326] border border-sky-500/25 text-white focus:outline-none focus:border-sky-400"></select>
+              <label class="block text-[11px] font-bold text-[#002855] mb-1 font-secondary">University</label>
+              <select id="score-uni-select" required class="w-full px-2 py-1.5 text-xs rounded bg-white border border-[#cbd5e1] text-[#002855] focus:outline-none focus:border-[#0054A9]"></select>
             </div>
             <div>
-              <label class="block text-[11px] font-medium text-sky-300/80 mb-1">Competition</label>
-              <select id="score-comp-select" required class="w-full px-2 py-1.5 text-xs rounded bg-[#071326] border border-sky-500/25 text-white focus:outline-none focus:border-sky-400"></select>
+              <label class="block text-[11px] font-bold text-[#002855] mb-1 font-secondary">Competition</label>
+              <select id="score-comp-select" required class="w-full px-2 py-1.5 text-xs rounded bg-white border border-[#cbd5e1] text-[#002855] focus:outline-none focus:border-[#0054A9]"></select>
             </div>
             <div>
-              <label class="block text-[11px] font-medium text-sky-300/80 mb-1">Points (0 - 100)</label>
-              <input type="number" step="0.1" min="0" max="100" id="score-points-input" placeholder="e.g. 90" required class="w-full px-2 py-1.5 text-xs rounded bg-[#071326] border border-sky-500/25 text-white focus:outline-none focus:border-sky-400" />
+              <label class="block text-[11px] font-bold text-[#002855] mb-1 font-secondary">Placement / Points</label>
+              <select id="score-points-input" required class="w-full px-2 py-1.5 text-xs rounded bg-white border border-[#cbd5e1] text-[#002855] focus:outline-none focus:border-[#0054A9]">
+                <option value="">-- Choose Place --</option>
+                <option value="5">1st Place (5 pts)</option>
+                <option value="3">2nd Place (3 pts)</option>
+                <option value="1">3rd Place (1 pt)</option>
+              </select>
             </div>
-            <button type="submit" class="w-full py-1.5 rounded bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs transition">
+            <button type="submit" id="score-submit-btn" class="w-full py-1.5 rounded bg-[#0054A9] hover:bg-[#003e7e] text-white font-bold text-xs transition font-secondary">
               Save Score
             </button>
           </form>
-          <div id="score-preview-calc" class="text-[11px] text-sky-300/50 font-mono"></div>
+          <div id="score-preview-calc" class="text-[11px] text-[#475569] font-mono"></div>
 
-          <div class="border border-sky-500/20 rounded-lg overflow-hidden max-h-48 overflow-y-auto">
+          <div class="border border-[#cbd5e1] rounded-lg overflow-hidden max-h-48 overflow-y-auto">
             <table class="w-full text-left text-xs">
-              <thead class="bg-sky-500/10 text-sky-200 sticky top-0 border-b border-sky-500/15">
+              <thead class="bg-[#0054A9] text-white sticky top-0 border-b border-[#003e7e] font-secondary font-bold">
                 <tr>
                   <th class="py-2 px-3">University</th>
                   <th class="py-2 px-3">Event</th>
-                  <th class="py-2 px-2 text-center">Raw</th>
+                  <th class="py-2 px-2 text-center">Placement</th>
                   <th class="py-2 px-2 text-center">Weight</th>
-                  <th class="py-2 px-3 text-right">Weighted</th>
+                  <th class="py-2 px-3 text-right">Points</th>
                   <th class="py-2 px-3 text-right">Action</th>
                 </tr>
               </thead>
-              <tbody id="admin-scores-tbody" class="divide-y divide-sky-500/10"></tbody>
+              <tbody id="admin-scores-tbody" class="divide-y divide-[#e2e8f0] font-primary bg-white"></tbody>
             </table>
           </div>
         </div>
 
         <!-- TAB 2: UNIVERSITIES -->
         <div id="tab-content-unis" class="hidden space-y-4">
-          <form id="admin-add-uni-form" class="grid grid-cols-1 sm:grid-cols-4 gap-2.5 items-end bg-[#091930]/80 p-3 rounded-lg border border-sky-500/20">
-            <div>
-              <label class="block text-[11px] font-medium text-sky-300/80 mb-1">Name</label>
-              <input type="text" id="uni-name-input" placeholder="Name" required class="w-full px-2 py-1.5 text-xs rounded bg-[#071326] border border-sky-500/25 text-white focus:outline-none focus:border-sky-400" />
-            </div>
-            <div>
-              <label class="block text-[11px] font-medium text-sky-300/80 mb-1">Acronym</label>
-              <input type="text" id="uni-short-input" placeholder="e.g. MU" class="w-full px-2 py-1.5 text-xs rounded bg-[#071326] border border-sky-500/25 text-white focus:outline-none focus:border-sky-400" />
-            </div>
-            <div>
-              <label class="block text-[11px] font-medium text-sky-300/80 mb-1">Campus</label>
-              <input type="text" id="uni-city-input" placeholder="City" class="w-full px-2 py-1.5 text-xs rounded bg-[#071326] border border-sky-500/25 text-white focus:outline-none focus:border-sky-400" />
-            </div>
-            <button type="submit" class="w-full py-1.5 rounded bg-sky-600 hover:bg-sky-500 text-white font-semibold text-xs transition">
-              Register
+          <div id="uni-edit-banner" class="hidden flex items-center justify-between px-3 py-2 rounded-lg bg-[#0054A9]/10 border border-[#0054A9]/30 text-xs font-secondary">
+            <span id="uni-edit-label" class="font-bold text-[#002855]">Editing university</span>
+            <button type="button" id="cancel-uni-edit-btn" onclick="cancelUniEdit()" class="text-xs font-bold text-[#0054A9] hover:text-[#002855] px-2 py-0.5 rounded hover:bg-white/70 transition">
+              Cancel Edit
             </button>
+          </div>
+          <form id="admin-add-uni-form" class="space-y-2.5 bg-[#edf5fc] p-3 rounded-lg border border-[#8BB6E2]/50 transition-colors">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <div>
+                <label class="block text-[11px] font-bold text-[#002855] mb-1 font-secondary">Name</label>
+                <input type="text" id="uni-name-input" placeholder="Name" required class="w-full px-2 py-1.5 text-xs rounded bg-white border border-[#cbd5e1] text-[#002855] focus:outline-none focus:border-[#0054A9]" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-[#002855] mb-1 font-secondary">Acronym</label>
+                <input type="text" id="uni-short-input" placeholder="e.g. MU" class="w-full px-2 py-1.5 text-xs rounded bg-white border border-[#cbd5e1] text-[#002855] focus:outline-none focus:border-[#0054A9]" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-[#002855] mb-1 font-secondary">Campus</label>
+                <input type="text" id="uni-city-input" placeholder="City" class="w-full px-2 py-1.5 text-xs rounded bg-white border border-[#cbd5e1] text-[#002855] focus:outline-none focus:border-[#0054A9]" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-4 gap-2.5 items-end">
+              <div class="sm:col-span-3">
+                <label class="block text-[11px] font-bold text-[#002855] mb-1 font-secondary">University Logo (Upload or Image URL)</label>
+                <div class="flex items-center gap-2">
+                  <div id="uni-logo-preview" class="w-9 h-9 rounded-lg bg-white border border-[#cbd5e1] flex items-center justify-center flex-shrink-0 overflow-hidden text-[#94a3b8]">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                    </svg>
+                  </div>
+                  <input type="file" id="uni-logo-file" accept="image/png,image/jpeg,image/webp,image/gif" class="hidden" />
+                  <button type="button" id="uni-logo-upload-btn" class="px-2.5 py-1.5 rounded bg-white hover:bg-[#0054A9] text-[#0054A9] hover:text-white border border-[#8BB6E2] text-xs font-bold transition whitespace-nowrap font-secondary">
+                    Upload Logo
+                  </button>
+                  <input type="text" id="uni-logo-url-input" placeholder="Or paste https://... logo URL" class="w-full min-w-0 px-2 py-1.5 text-xs rounded bg-white border border-[#cbd5e1] text-[#002855] focus:outline-none focus:border-[#0054A9]" />
+                  <button type="button" id="uni-logo-clear-btn" title="Remove logo" class="hidden px-2 py-1.5 rounded text-rose-600 hover:bg-rose-50 border border-rose-200 text-xs font-bold transition whitespace-nowrap font-secondary">
+                    Clear
+                  </button>
+                </div>
+              </div>
+              <button type="submit" id="uni-submit-btn" class="w-full py-1.5 rounded bg-[#0054A9] hover:bg-[#003e7e] text-white font-bold text-xs transition font-secondary">
+                Register
+              </button>
+            </div>
           </form>
 
-          <div class="border border-sky-500/20 rounded-lg overflow-hidden max-h-48 overflow-y-auto">
+          <div class="border border-[#cbd5e1] rounded-lg overflow-hidden max-h-48 overflow-y-auto">
             <table class="w-full text-left text-xs">
-              <thead class="bg-sky-500/10 text-sky-200 sticky top-0 border-b border-sky-500/15">
+              <thead class="bg-[#0054A9] text-white sticky top-0 border-b border-[#003e7e] font-secondary font-bold">
                 <tr>
                   <th class="py-2 px-3">University</th>
                   <th class="py-2 px-3 text-center">Campus</th>
@@ -273,39 +344,133 @@
                   <th class="py-2 px-3 text-right">Action</th>
                 </tr>
               </thead>
-              <tbody id="admin-universities-tbody" class="divide-y divide-sky-500/10"></tbody>
+              <tbody id="admin-universities-tbody" class="divide-y divide-[#e2e8f0] font-primary bg-white"></tbody>
             </table>
           </div>
         </div>
 
         <!-- TAB 3: COMPETITIONS -->
         <div id="tab-content-comps" class="hidden space-y-4">
-          <form id="admin-add-comp-form" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 items-end bg-[#091930]/80 p-3 rounded-lg border border-sky-500/20">
+          <div id="comp-edit-banner" class="hidden flex items-center justify-between px-3 py-2 rounded-lg bg-[#0054A9]/10 border border-[#0054A9]/30 text-xs font-secondary">
+            <span id="comp-edit-label" class="font-bold text-[#002855]">Editing competition</span>
+            <button type="button" id="cancel-comp-edit-btn" onclick="cancelCompEdit()" class="text-xs font-bold text-[#0054A9] hover:text-[#002855] px-2 py-0.5 rounded hover:bg-white/70 transition">
+              Cancel Edit
+            </button>
+          </div>
+          <form id="admin-add-comp-form" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 items-end bg-[#edf5fc] p-3 rounded-lg border border-[#8BB6E2]/50 transition-colors">
             <div>
-              <label class="block text-[11px] font-medium text-sky-300/80 mb-1">Discipline Title</label>
-              <input type="text" id="comp-title-input" placeholder="Title" required class="w-full px-2 py-1.5 text-xs rounded bg-[#071326] border border-sky-500/25 text-white focus:outline-none focus:border-sky-400" />
+              <label class="block text-[11px] font-bold text-[#002855] mb-1 font-secondary">Discipline Title</label>
+              <input type="text" id="comp-title-input" placeholder="Title" required class="w-full px-2 py-1.5 text-xs rounded bg-white border border-[#cbd5e1] text-[#002855] focus:outline-none focus:border-[#0054A9]" />
             </div>
             <div>
-              <label class="block text-[11px] font-medium text-sky-300/80 mb-1">Weight Factor (0.5 - 5.0)</label>
-              <input type="number" step="0.1" min="0.5" max="5.0" id="comp-weight-input" value="1.0" required class="w-full px-2 py-1.5 text-xs rounded bg-[#071326] border border-sky-500/25 text-white focus:outline-none focus:border-sky-400" />
+              <label class="block text-[11px] font-bold text-[#002855] mb-1 font-secondary">Weight Factor (0.5 - 5.0)</label>
+              <input type="number" step="0.1" min="0.5" max="5.0" id="comp-weight-input" value="1.0" required class="w-full px-2 py-1.5 text-xs rounded bg-white border border-[#cbd5e1] text-[#002855] focus:outline-none focus:border-[#0054A9]" />
             </div>
-            <button type="submit" class="w-full py-1.5 rounded bg-sky-600 hover:bg-sky-500 text-white font-semibold text-xs transition">
+            <button type="submit" id="comp-submit-btn" class="w-full py-1.5 rounded bg-[#0054A9] hover:bg-[#003e7e] text-white font-bold text-xs transition font-secondary">
               Create
             </button>
           </form>
 
-          <div class="border border-sky-500/20 rounded-lg overflow-hidden max-h-48 overflow-y-auto">
+          <div class="border border-[#cbd5e1] rounded-lg overflow-hidden max-h-48 overflow-y-auto">
             <table class="w-full text-left text-xs">
-              <thead class="bg-sky-500/10 text-sky-200 sticky top-0 border-b border-sky-500/15">
+              <thead class="bg-[#0054A9] text-white sticky top-0 border-b border-[#003e7e] font-secondary font-bold">
                 <tr>
                   <th class="py-2 px-3">Competition</th>
                   <th class="py-2 px-3 text-center">Weight</th>
                   <th class="py-2 px-3 text-right">Action</th>
                 </tr>
               </thead>
-              <tbody id="admin-competitions-tbody" class="divide-y divide-sky-500/10"></tbody>
+              <tbody id="admin-competitions-tbody" class="divide-y divide-[#e2e8f0] font-primary bg-white"></tbody>
             </table>
           </div>
+        </div>
+
+        <!-- TAB 4: PARTNERS & SPONSORS -->
+        <div id="tab-content-sponsors" class="hidden space-y-4">
+          <div id="sponsor-edit-banner" class="hidden flex items-center justify-between px-3 py-2 rounded-lg bg-[#0054A9]/10 border border-[#0054A9]/30 text-xs font-secondary">
+            <span id="sponsor-edit-label" class="font-bold text-[#002855]">Editing partner / sponsor</span>
+            <button type="button" id="cancel-sponsor-edit-btn" onclick="cancelSponsorEdit()" class="text-xs font-bold text-[#0054A9] hover:text-[#002855] px-2 py-0.5 rounded hover:bg-white/70 transition">
+              Cancel Edit
+            </button>
+          </div>
+          <form id="admin-add-sponsor-form" class="space-y-2.5 bg-[#edf5fc] p-3 rounded-lg border border-[#8BB6E2]/50 transition-colors">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div>
+                <label class="block text-[11px] font-bold text-[#002855] mb-1 font-secondary">Partner / Sponsor Name</label>
+                <input type="text" id="sponsor-name-input" placeholder="e.g. Omantel" required class="w-full px-2 py-1.5 text-xs rounded bg-white border border-[#cbd5e1] text-[#002855] focus:outline-none focus:border-[#0054A9]" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-[#002855] mb-1 font-secondary">Role / Tier (Optional)</label>
+                <input type="text" id="sponsor-tier-input" placeholder="e.g. Official Partner, Gold Sponsor" class="w-full px-2 py-1.5 text-xs rounded bg-white border border-[#cbd5e1] text-[#002855] focus:outline-none focus:border-[#0054A9]" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-4 gap-2.5 items-end">
+              <div class="sm:col-span-3">
+                <label class="block text-[11px] font-bold text-[#002855] mb-1 font-secondary">Partner Logo (Upload PNG/JPG or URL)</label>
+                <div class="flex items-center gap-2">
+                  <div id="sponsor-logo-preview" class="w-9 h-9 rounded-lg bg-white border border-[#cbd5e1] flex items-center justify-center flex-shrink-0 overflow-hidden text-[#94a3b8]">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                    </svg>
+                  </div>
+                  <input type="file" id="sponsor-logo-file" accept="image/png,image/jpeg,image/webp,image/gif" class="hidden" />
+                  <button type="button" id="sponsor-logo-upload-btn" class="px-2.5 py-1.5 rounded bg-white hover:bg-[#0054A9] text-[#0054A9] hover:text-white border border-[#8BB6E2] text-xs font-bold transition whitespace-nowrap font-secondary">
+                    Upload Logo
+                  </button>
+                  <input type="text" id="sponsor-logo-url-input" placeholder="Or paste https://... logo URL" class="w-full min-w-0 px-2 py-1.5 text-xs rounded bg-white border border-[#cbd5e1] text-[#002855] focus:outline-none focus:border-[#0054A9]" />
+                  <button type="button" id="sponsor-logo-clear-btn" title="Remove logo" class="hidden px-2 py-1.5 rounded text-rose-600 hover:bg-rose-50 border border-rose-200 text-xs font-bold transition whitespace-nowrap font-secondary">
+                    Clear
+                  </button>
+                </div>
+              </div>
+              <button type="submit" id="sponsor-submit-btn" class="w-full py-1.5 rounded bg-[#0054A9] hover:bg-[#003e7e] text-white font-bold text-xs transition font-secondary">
+                Add Partner
+              </button>
+            </div>
+          </form>
+
+          <div class="border border-[#cbd5e1] rounded-lg overflow-hidden max-h-48 overflow-y-auto">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-[#0054A9] text-white sticky top-0 border-b border-[#003e7e] font-secondary font-bold">
+                <tr>
+                  <th class="py-2 px-3">Partner / Sponsor</th>
+                  <th class="py-2 px-3 text-center">Role / Tier</th>
+                  <th class="py-2 px-3 text-right">Action</th>
+                </tr>
+              </thead>
+              <tbody id="admin-sponsors-tbody" class="divide-y divide-[#e2e8f0] font-primary bg-white"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- TAB 5: MENU BAR LOGO -->
+        <div id="tab-content-branding" class="hidden space-y-4">
+          <form id="admin-site-logo-form" class="space-y-3 bg-[#edf5fc] p-4 rounded-lg border border-[#8BB6E2]/50">
+            <div class="flex flex-col sm:flex-row sm:items-center gap-3">
+              <div id="site-logo-preview" class="h-14 min-w-[56px] max-w-[160px] px-2 rounded-xl bg-white border border-[#cbd5e1] flex items-center justify-center flex-shrink-0 overflow-hidden text-[#94a3b8]">
+                <span class="text-xs font-extrabold text-[#0054A9] font-primary">GU</span>
+              </div>
+              <div class="flex-1 min-w-0 space-y-2">
+                <label class="block text-[11px] font-bold text-[#002855] font-secondary">Menu Bar Logo (Upload PNG/JPG or paste URL)</label>
+                <div class="flex flex-wrap sm:flex-nowrap items-center gap-2">
+                  <input type="file" id="site-logo-file" accept="image/png,image/jpeg,image/webp,image/gif" class="hidden" />
+                  <button type="button" id="site-logo-upload-btn" class="px-3 py-1.5 rounded bg-white hover:bg-[#0054A9] text-[#0054A9] hover:text-white border border-[#8BB6E2] text-xs font-bold transition whitespace-nowrap font-secondary">
+                    Upload Logo
+                  </button>
+                  <input type="text" id="site-logo-url-input" placeholder="Or paste https://... logo URL" class="flex-1 min-w-[140px] px-2 py-1.5 text-xs rounded bg-white border border-[#cbd5e1] text-[#002855] focus:outline-none focus:border-[#0054A9]" />
+                </div>
+              </div>
+            </div>
+            <div class="flex items-center justify-end gap-2 pt-1">
+              <button type="button" id="site-logo-clear-btn" class="hidden px-3 py-1.5 rounded text-rose-600 hover:bg-rose-50 border border-rose-200 text-xs font-bold transition font-secondary">
+                Remove Logo
+              </button>
+              <button type="submit" class="px-4 py-1.5 rounded bg-[#0054A9] hover:bg-[#003e7e] text-white font-bold text-xs transition font-secondary">
+                Save Logo
+              </button>
+            </div>
+          </form>
         </div>
 
       </div>
@@ -313,30 +478,30 @@
 
   </main>
 
-  <!-- CLEAN MINIMAL FOOTER -->
-  <footer class="mt-auto border-t border-sky-500/15 bg-[#071326] py-5 text-center text-xs text-sky-300/60">
+  <!-- FOOTER -->
+  <footer class="mt-auto border-t border-[#8BB6E2]/40 bg-white py-5 text-center text-xs text-[#475569] font-secondary shadow-sm">
     <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
-      <span>🏛️ Sultanate of Oman Inter-University Championship</span>
-      <span class="text-sky-300/40 text-[11px]">Official Standings</span>
+      <span class="text-[#002855] font-semibold">🏛️ GUfest 2026 Live Championship</span>
+      <span class="text-[#475569] text-[11px]">Official Standings</span>
     </div>
   </footer>
 
   <!-- DETAIL SCORECARD MODAL -->
-  <div id="breakdown-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md hidden">
-    <div class="bg-[#0c2140] w-full max-w-xl rounded-2xl p-6 border border-sky-500/25 shadow-2xl space-y-5 max-h-[90vh] overflow-y-auto">
-      <div class="flex items-center justify-between pb-3 border-b border-sky-500/15">
+  <div id="breakdown-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#002855]/45 backdrop-blur-md hidden">
+    <div class="bg-white w-full max-w-xl rounded-2xl p-6 border border-[#8BB6E2] shadow-2xl space-y-5 max-h-[90vh] overflow-y-auto font-primary text-[#1e293b]">
+      <div class="flex items-center justify-between pb-3 border-b border-[#e2e8f0]">
         <div class="flex items-center space-x-3.5">
           <div id="modal-uni-crest"></div>
           <div>
             <div class="flex items-center gap-2 mb-0.5">
-              <span id="modal-uni-rank-badge" class="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-sky-500/20 text-sky-300 border border-sky-500/30">Rank #1</span>
-              <span id="modal-uni-city" class="text-xs text-sky-300/60">Muscat, Oman</span>
+              <span id="modal-uni-rank-badge" class="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-[#0054A9]/10 text-[#0054A9] border border-[#0054A9]/30 font-secondary">Rank #1</span>
+              <span id="modal-uni-city" class="text-xs text-[#475569] font-secondary">Muscat, Oman</span>
             </div>
-            <h3 id="modal-uni-name" class="text-lg font-bold text-white">University</h3>
-            <div id="modal-uni-arabic" class="text-xs text-sky-300/60 font-medium"></div>
+            <h3 id="modal-uni-name" class="text-lg font-extrabold text-[#002855] font-primary">University</h3>
+            <div id="modal-uni-arabic" class="text-xs text-[#475569] font-medium font-secondary"></div>
           </div>
         </div>
-        <button id="modal-close-btn" class="text-sky-300/60 hover:text-white p-1.5 rounded-lg hover:bg-sky-500/20 transition">
+        <button id="modal-close-btn" class="text-[#64748b] hover:text-[#002855] p-1.5 rounded-lg hover:bg-[#edf5fc] transition">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
           </svg>
@@ -344,22 +509,20 @@
       </div>
 
       <div class="grid grid-cols-2 gap-3">
-        <div class="bg-sky-500/10 border border-sky-500/20 rounded-xl p-3 flex flex-col justify-between">
-          <span class="text-[11px] text-sky-200/70 font-medium uppercase tracking-wider">Total Score</span>
-          <span class="text-xl font-extrabold text-white mt-1"><span id="modal-uni-total">0</span> <span class="text-xs text-amber-400 font-mono">pts</span></span>
+        <div class="bg-[#edf5fc] border border-[#8BB6E2]/60 rounded-xl p-3 flex flex-col justify-between">
+          <span class="text-[11px] text-[#2C5697] font-bold uppercase tracking-wider font-secondary">Total Score</span>
+          <span class="text-xl font-black text-[#002855] mt-1"><span id="modal-uni-total">0</span> <span class="text-xs text-[#0054A9] font-mono">pts</span></span>
         </div>
-        <div class="bg-sky-500/10 border border-sky-500/20 rounded-xl p-3 flex flex-col justify-between">
-          <span class="text-[11px] text-sky-200/70 font-medium uppercase tracking-wider">Events / Avg Score</span>
-          <div class="text-sm font-bold text-sky-200 mt-1">
+        <div class="bg-[#edf5fc] border border-[#8BB6E2]/60 rounded-xl p-3 flex flex-col justify-between">
+          <span class="text-[11px] text-[#2C5697] font-bold uppercase tracking-wider font-secondary">Events Completed</span>
+          <div class="text-sm font-bold text-[#002855] mt-1 font-primary">
             <span id="modal-uni-events-count">0 / 0</span>
-            <span class="text-sky-400/50 mx-1">•</span>
-            <span id="modal-uni-avg-score">—</span>
           </div>
         </div>
       </div>
 
       <div>
-        <h4 class="text-xs uppercase tracking-wider text-sky-300/70 font-bold mb-2">Accredited Score Breakdown</h4>
+        <h4 class="text-xs uppercase tracking-wider text-[#0054A9] font-bold mb-2 font-secondary">Accredited Score Breakdown</h4>
         <div id="modal-breakdown-list">
           <!-- JS populated -->
         </div>
@@ -371,6 +534,6 @@
   <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col space-y-2"></div>
 
   <!-- Scripts -->
-  <script src="/static/app.js"></script>
+  <script src="/static/app.js?v=11"></script>
 </body>
 </html>

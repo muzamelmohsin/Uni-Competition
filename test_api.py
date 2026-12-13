@@ -27,14 +27,15 @@ class TestLeaderboardLogic(unittest.TestCase):
                 {"id": "u3", "name": "Uni Gamma", "logoUrl": "", "totalPoints": 0, "rank": 0}
             ],
             "competitions": [
-                {"id": "c1", "title": "Hackathon", "weight": 2.0},
+                {"id": "c1", "title": "Hackathon", "weight": 1.0},
                 {"id": "c2", "title": "Quiz", "weight": 1.0}
             ],
             "university_scores": [
-                {"id": "s1", "universityId": "u1", "competitionId": "c1", "pointsEarned": 50},
-                {"id": "s2", "universityId": "u2", "competitionId": "c2", "pointsEarned": 80},
-                {"id": "s3", "universityId": "u3", "competitionId": "c1", "pointsEarned": 40},
-                {"id": "s4", "universityId": "u3", "competitionId": "c2", "pointsEarned": 20}
+                {"id": "s1", "universityId": "u1", "competitionId": "c1", "pointsEarned": 5},
+                {"id": "s2", "universityId": "u1", "competitionId": "c2", "pointsEarned": 1},
+                {"id": "s3", "universityId": "u2", "competitionId": "c1", "pointsEarned": 3},
+                {"id": "s4", "universityId": "u2", "competitionId": "c2", "pointsEarned": 3},
+                {"id": "s5", "universityId": "u3", "competitionId": "c1", "pointsEarned": 1}
             ]
         }
 
@@ -42,14 +43,15 @@ class TestLeaderboardLogic(unittest.TestCase):
         res = recalculate_rankings(self.mock_data, save=False)
         unis = {u["id"]: u for u in res["universities"]}
 
-        self.assertEqual(unis["u1"]["totalPoints"], 100.0)
-        self.assertEqual(unis["u3"]["totalPoints"], 100.0)
-        self.assertEqual(unis["u2"]["totalPoints"], 80.0)
+        # 1st=5, 2nd=3, 3rd=1 => u1: 5+1=6, u2: 3+3=6, u3: 1
+        self.assertEqual(unis["u1"]["totalPoints"], 6.0)
+        self.assertEqual(unis["u2"]["totalPoints"], 6.0)
+        self.assertEqual(unis["u3"]["totalPoints"], 1.0)
 
         # Ties should share rank 1
         self.assertEqual(unis["u1"]["rank"], 1)
-        self.assertEqual(unis["u3"]["rank"], 1)
-        self.assertIn(unis["u2"]["rank"], [2, 3])
+        self.assertEqual(unis["u2"]["rank"], 1)
+        self.assertEqual(unis["u3"]["rank"], 3)
 
     def test_security_credentials_and_sessions(self):
         # Valid credentials

@@ -16,10 +16,20 @@ import hashlib
 import hmac
 import time
 import re
+import base64
 
 PORT = 8000
 DATA_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "database.json")
 STATIC_DIR = os.path.dirname(os.path.abspath(__file__))
+LOGOS_DIR = os.path.join(STATIC_DIR, "static", "logos")
+
+# Placement-based scoring rules: 1st = 5 pts, 2nd = 3 pts, 3rd = 1 pt
+PLACEMENT_POINTS_MAP = {
+    5.0: "1st Place",
+    3.0: "2nd Place",
+    1.0: "3rd Place",
+}
+ALLOWED_PLACEMENT_POINTS = set(PLACEMENT_POINTS_MAP.keys())
 
 # Security: Configurable credentials & salt via environment variables
 ADMIN_USERNAME = os.environ.get("ADMIN_USERNAME", "admin")
@@ -135,12 +145,27 @@ def sanitize_string(val: str, max_length: int = 120) -> str:
     return clean[:max_length]
 
 def validate_url(url: str, max_length: int = 300) -> str:
-    """Strictly validates HTTP/HTTPS URLs to prevent javascript: or data: SSRF/XSS vectors."""
+    """Strictly validates HTTP/HTTPS URLs or safe local uploaded logo paths to prevent XSS/SSRF."""
     clean = sanitize_string(url, max_length)
     if not clean:
         return ""
     if clean.startswith("https://") or clean.startswith("http://"):
         return clean
+    if re.fullmatch(r"/static/logos/[a-zA-Z0-9_-]+\.(png|jpg|jpeg|webp|gif)", clean):
+        return clean
+    return ""
+
+
+def detect_image_extension(raw_bytes: bytes) -> str:
+    """Verifies image magic bytes and returns a safe file extension, or empty string if invalid."""
+    if raw_bytes.startswith(b"\x89PNG\r\n\x1a\n"):
+        return "png"
+    if raw_bytes.startswith(b"\xff\xd8\xff"):
+        return "jpg"
+    if raw_bytes.startswith(b"GIF87a") or raw_bytes.startswith(b"GIF89a"):
+        return "gif"
+    if len(raw_bytes) >= 12 and raw_bytes[:4] == b"RIFF" and raw_bytes[8:12] == b"WEBP":
+        return "webp"
     return ""
 
 def recalculate_rankings(data, save=True):
@@ -201,6 +226,7 @@ def get_leaderboard_payload():
                 "competitionTitle": c.get("title"),
                 "competitionCategory": c.get("category", "General"),
                 "competitionWeight": w,
+                "placement": PLACEMENT_POINTS_MAP.get(raw, ""),
                 "pointsEarned": raw,
                 "weightedPoints": round(raw * w, 2)
             })
@@ -221,7 +247,9 @@ def get_leaderboard_payload():
     return {
         "universities": enriched,
         "competitions": data.get("competitions", []),
-        "scores": data.get("university_scores", [])
+        "scores": data.get("university_scores", []),
+        "sponsors": data.get("sponsors", []),
+        "site": data.get("site", {"logoUrl": ""})
     }
 
 
@@ -338,10 +366,12 @@ class LeaderboardHandler(http.server.SimpleHTTPRequestHandler):
             self._send_json(415, {"success": False, "error": "Content-Type must be application/json"})
             return
 
-        # Enforce maximum payload size (1 MB) to prevent DoS
+        # Enforce maximum payload size (3 MB for logo uploads, 1 MB for standard JSON)
+        max_payload = 3 * 1024 * 1024 if path == "/api/upload-logo" else 1024 * 1024
         content_len = int(self.headers.get("Content-Length", 0))
-        if content_len > 1024 * 1024:
-            self._send_json(413, {"success": False, "error": "Payload exceeds 1MB limit"})
+        if content_len > max_payload:
+            limit_label = "3MB" if path == "/api/upload-logo" else "1MB"
+            self._send_json(413, {"success": False, "error": f"Payload exceeds {limit_label} limit"})
             return
 
         body_bytes = self.rfile.read(content_len) if content_len > 0 else b"{}"
@@ -383,6 +413,40 @@ class LeaderboardHandler(http.server.SimpleHTTPRequestHandler):
             self._send_json(401, {"success": False, "error": "Unauthorized session. Please authenticate."})
             return
 
+        # UPLOAD UNIVERSITY LOGO (PNG / JPG / WEBP / GIF, max 2MB decoded)
+        if path == "/api/upload-logo":
+            data_url = body.get("dataUrl", "")
+            if not isinstance(data_url, str):
+                self._send_json(400, {"success": False, "error": "Invalid image payload"})
+                return
+            match = re.match(r"^data:image/(png|jpeg|jpg|webp|gif);base64,([A-Za-z0-9+/=\s]+)$", data_url.strip())
+            if not match:
+                self._send_json(400, {"success": False, "error": "Unsupported image format. Use PNG, JPG, WEBP, or GIF."})
+                return
+            try:
+                raw_bytes = base64.b64decode(match.group(2), validate=True)
+            except Exception:
+                self._send_json(400, {"success": False, "error": "Corrupted base64 image data"})
+                return
+
+            if len(raw_bytes) == 0 or len(raw_bytes) > 2 * 1024 * 1024:
+                self._send_json(400, {"success": False, "error": "Image size must be under 2 MB"})
+                return
+
+            ext = detect_image_extension(raw_bytes)
+            if not ext:
+                self._send_json(400, {"success": False, "error": "File content is not a valid PNG, JPG, WEBP, or GIF image"})
+                return
+
+            os.makedirs(LOGOS_DIR, exist_ok=True)
+            filename = f"logo-{secrets.token_hex(8)}.{ext}"
+            filepath = os.path.join(LOGOS_DIR, filename)
+            with open(filepath, "wb") as f:
+                f.write(raw_bytes)
+
+            self._send_json(200, {"success": True, "logoUrl": f"/static/logos/{filename}"})
+            return
+
         data = load_data()
 
         # MANAGE UNIVERSITIES
@@ -403,10 +467,14 @@ class LeaderboardHandler(http.server.SimpleHTTPRequestHandler):
             for u in data["universities"]:
                 if u["id"] == uni_id:
                     u["name"] = name
-                    u["shortName"] = short_name or u.get("shortName", "")
-                    u["arabicName"] = arabic_name or u.get("arabicName", "")
-                    u["city"] = city or u.get("city", "")
-                    u["logoUrl"] = logo_url or u.get("logoUrl", "")
+                    if "shortName" in body:
+                        u["shortName"] = short_name
+                    if "arabicName" in body:
+                        u["arabicName"] = arabic_name
+                    if "city" in body:
+                        u["city"] = city
+                    if "logoUrl" in body:
+                        u["logoUrl"] = logo_url
                     found = True
                     break
 
@@ -423,7 +491,8 @@ class LeaderboardHandler(http.server.SimpleHTTPRequestHandler):
                 })
 
             data = recalculate_rankings(data)
-            self._send_json(200, {"success": True, "message": "Institution registered", "id": uni_id})
+            msg = "Institution updated" if found else "Institution registered"
+            self._send_json(200, {"success": True, "message": msg, "id": uni_id})
             return
 
         # MANAGE COMPETITIONS
@@ -452,8 +521,10 @@ class LeaderboardHandler(http.server.SimpleHTTPRequestHandler):
             for c in data["competitions"]:
                 if c["id"] == comp_id:
                     c["title"] = title
-                    c["arabicTitle"] = arabic_title or c.get("arabicTitle", "")
-                    c["category"] = category or c.get("category", "General")
+                    if "arabicTitle" in body:
+                        c["arabicTitle"] = arabic_title
+                    if "category" in body:
+                        c["category"] = category or "General"
                     c["weight"] = weight
                     found = True
                     break
@@ -468,7 +539,8 @@ class LeaderboardHandler(http.server.SimpleHTTPRequestHandler):
                 })
 
             data = recalculate_rankings(data)
-            self._send_json(200, {"success": True, "message": "Discipline saved", "id": comp_id})
+            msg = "Discipline updated & rankings recalculated" if found else "Discipline created"
+            self._send_json(200, {"success": True, "message": msg, "id": comp_id})
             return
 
         # RECORD SCORES (Strict validation)
@@ -485,9 +557,9 @@ class LeaderboardHandler(http.server.SimpleHTTPRequestHandler):
                 self._send_json(400, {"success": False, "error": "University and tournament IDs required"})
                 return
 
-            # Score range check (0.0 to 100.0)
-            if pts < 0.0 or pts > 100.0:
-                self._send_json(400, {"success": False, "error": "Score must be between 0.0 and 100.0"})
+            # Placement points validation: 1st = 5, 2nd = 3, 3rd = 1
+            if pts not in ALLOWED_PLACEMENT_POINTS:
+                self._send_json(400, {"success": False, "error": "Points must be 5 (1st Place), 3 (2nd Place), or 1 (3rd Place)"})
                 return
 
             # Ensure university and competition actually exist
@@ -497,18 +569,40 @@ class LeaderboardHandler(http.server.SimpleHTTPRequestHandler):
                 self._send_json(404, {"success": False, "error": "University or competition not found in registry"})
                 return
 
-            # Upsert score
+            # Create or update score while preventing duplicate universities or repeated placements per competition
             score_id = sanitize_string(body.get("id", ""), max_length=40)
-            found = False
-            for s in data["university_scores"]:
-                if (score_id and s["id"] == score_id) or (s["universityId"] == uni_id and s["competitionId"] == comp_id):
-                    s["pointsEarned"] = round(pts, 1)
-                    s["universityId"] = uni_id
-                    s["competitionId"] = comp_id
-                    found = True
-                    break
+            place_label = PLACEMENT_POINTS_MAP.get(pts, f"{pts} pts")
 
-            if not found:
+            if score_id:
+                target_score = next((s for s in data["university_scores"] if s["id"] == score_id), None)
+                if not target_score:
+                    self._send_json(404, {"success": False, "error": "Score entry not found"})
+                    return
+
+                other_comp_scores = [
+                    s for s in data["university_scores"]
+                    if s["id"] != score_id and s["competitionId"] == comp_id
+                ]
+                if any(float(s.get("pointsEarned", 0)) == pts for s in other_comp_scores):
+                    self._send_json(409, {"success": False, "error": f"{place_label} has already been awarded for this competition"})
+                    return
+
+                target_score["universityId"] = uni_id
+                target_score["competitionId"] = comp_id
+                target_score["pointsEarned"] = round(pts, 1)
+            else:
+                comp_scores = [
+                    s for s in data["university_scores"]
+                    if s["competitionId"] == comp_id
+                ]
+                used_places = {float(s.get("pointsEarned", 0)) for s in comp_scores}
+                if ALLOWED_PLACEMENT_POINTS.issubset(used_places):
+                    self._send_json(409, {"success": False, "error": "This competition is already finished (1st, 2nd, and 3rd places recorded)"})
+                    return
+                if pts in used_places:
+                    self._send_json(409, {"success": False, "error": f"{place_label} has already been awarded for this competition"})
+                    return
+
                 data["university_scores"].append({
                     "id": f"score-{secrets.token_hex(4)}",
                     "universityId": uni_id,
@@ -517,7 +611,19 @@ class LeaderboardHandler(http.server.SimpleHTTPRequestHandler):
                 })
 
             data = recalculate_rankings(data)
-            self._send_json(200, {"success": True, "message": "Score verified & rankings updated"})
+            final_comp_places = {
+                float(s.get("pointsEarned", 0))
+                for s in data["university_scores"]
+                if s["competitionId"] == comp_id
+            }
+            comp_finished = ALLOWED_PLACEMENT_POINTS.issubset(final_comp_places)
+            if score_id:
+                msg = "Score updated & rankings recalculated"
+            elif comp_finished:
+                msg = "Score saved — competition is now finished!"
+            else:
+                msg = "Score verified & rankings updated"
+            self._send_json(200, {"success": True, "message": msg, "competitionFinished": comp_finished})
             return
 
         # DELETE INSTITUTION
@@ -544,6 +650,61 @@ class LeaderboardHandler(http.server.SimpleHTTPRequestHandler):
             data["university_scores"] = [s for s in data["university_scores"] if s["id"] != score_id]
             data = recalculate_rankings(data)
             self._send_json(200, {"success": True, "message": "Score entry deleted"})
+            return
+
+        # MANAGE PARTNERS & SPONSORS
+        elif path == "/api/sponsors":
+            name = sanitize_string(body.get("name", ""), max_length=120)
+            tier = sanitize_string(body.get("tier", ""), max_length=60)
+            logo_url = validate_url(body.get("logoUrl", ""))
+
+            if not name:
+                self._send_json(400, {"success": False, "error": "Partner or sponsor name is required"})
+                return
+
+            data.setdefault("sponsors", [])
+            sponsor_id = sanitize_string(body.get("id", ""), max_length=40) or f"sponsor-{secrets.token_hex(4)}"
+
+            found = False
+            for sp in data["sponsors"]:
+                if sp["id"] == sponsor_id:
+                    sp["name"] = name
+                    if "tier" in body:
+                        sp["tier"] = tier
+                    if "logoUrl" in body:
+                        sp["logoUrl"] = logo_url
+                    found = True
+                    break
+
+            if not found:
+                data["sponsors"].append({
+                    "id": sponsor_id,
+                    "name": name,
+                    "tier": tier,
+                    "logoUrl": logo_url
+                })
+
+            save_data(data)
+            msg = "Partner / Sponsor updated" if found else "Partner / Sponsor added"
+            self._send_json(200, {"success": True, "message": msg, "id": sponsor_id})
+            return
+
+        # DELETE PARTNER / SPONSOR
+        elif path == "/api/delete/sponsor":
+            sponsor_id = sanitize_string(body.get("id", ""), max_length=40)
+            data["sponsors"] = [sp for sp in data.get("sponsors", []) if sp["id"] != sponsor_id]
+            save_data(data)
+            self._send_json(200, {"success": True, "message": "Partner / Sponsor removed"})
+            return
+
+        # SITE BRANDING / MENU BAR LOGO SETTINGS
+        elif path == "/api/settings":
+            logo_url = validate_url(body.get("logoUrl", ""))
+            site = data.setdefault("site", {})
+            site["logoUrl"] = logo_url
+            save_data(data)
+            msg = "Menu bar logo updated" if logo_url else "Menu bar logo cleared"
+            self._send_json(200, {"success": True, "message": msg, "site": site})
             return
 
         self._send_json(404, {"error": "Endpoint not found"})
